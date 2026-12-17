@@ -402,6 +402,19 @@
               <span>Host Event</span>
             </button>
 
+            <!-- AI Concierge Header Button -->
+            <button
+              id="openAiConciergeBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-xl px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold bg-gradient-to-r from-indigo-600 via-brand-600 to-teal-500 hover:from-indigo-500 hover:to-teal-400 text-white shadow-md shadow-brand-500/25 transition cursor-pointer"
+              title="Open CampusConnect AI Concierge"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+              </svg>
+              <span>Ask AI</span>
+            </button>
+
             <!-- Auth Area: Dynamic Login Button OR Logged-in Student Pill -->
             <div id="headerAuthContainer"></div>
 
@@ -949,9 +962,22 @@
           </div>
 
           <div>
-            <label for="newEventDesc" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Description &amp; Highlights *
-            </label>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label for="newEventDesc" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                Description &amp; Highlights *
+              </label>
+              <button
+                id="aiEnhanceEventBtn"
+                type="button"
+                class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold bg-brand-500/10 hover:bg-brand-500/20 text-brand-700 dark:text-brand-300 border border-brand-500/25 transition cursor-pointer"
+                title="Generate or polish description, tags, and seat advice with Gemini AI"
+              >
+                <svg class="w-3.5 h-3.5 text-brand-600 dark:text-brand-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+                </svg>
+                <span id="aiEnhanceBtnLabel">AI Auto-Fill &amp; Polish</span>
+              </button>
+            </div>
             <textarea
               id="newEventDesc"
               rows="3"
@@ -959,6 +985,7 @@
               placeholder="Share what students will learn, experience, or win..."
               class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
             ></textarea>
+            <div id="aiHostTipBanner" class="hidden mt-2 rounded-xl px-3 py-2 text-xs bg-indigo-500/10 text-indigo-800 dark:text-indigo-200 border border-indigo-500/20"></div>
           </div>
 
           <div class="flex items-center justify-end gap-2.5 pt-2">
@@ -980,6 +1007,115 @@
       </div>
     </div>
   </div>
+
+  <!-- ===================================================================== -->
+  <!-- 8B. CAMPUSCONNECT AI CONCIERGE DRAWER                                 -->
+  <!-- ===================================================================== -->
+  <div
+    id="aiConciergeBackdrop"
+    class="fixed inset-0 z-50 hidden justify-end bg-slate-950/55 backdrop-blur-xs transition-opacity"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="aiConciergeTitle"
+  >
+    <aside
+      id="aiConciergePanel"
+      class="modal-anim relative w-full max-w-md h-full flex flex-col bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl"
+    >
+      <!-- Header -->
+      <div class="px-5 py-4 border-b border-slate-200/80 dark:border-slate-800/80 bg-gradient-to-r from-indigo-600/10 via-brand-600/10 to-teal-500/10 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-tr from-indigo-600 via-brand-600 to-teal-500 text-white shadow-md shadow-brand-500/25">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+            </svg>
+          </div>
+          <div>
+            <h3 id="aiConciergeTitle" class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight">
+              CampusConnect AI
+            </h3>
+            <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              English &amp; Hinglish • Live Event Guide
+            </p>
+          </div>
+        </div>
+
+        <button
+          id="closeAiConciergeBtn"
+          type="button"
+          class="rounded-xl p-2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+          aria-label="Close AI Concierge"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Starter Prompt Chips -->
+      <div class="px-5 py-3 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-950/40">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Quick Prompts</p>
+        <div id="aiStarterChips" class="flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            data-ai-prompt="Is weekend ke liye best tech ya cultural events batao Hinglish mein"
+            class="ai-chip rounded-full px-3 py-1 text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition cursor-pointer"
+          >
+            Weekend Tech &amp; Fest ✨
+          </button>
+          <button
+            type="button"
+            data-ai-prompt="Which events have few spots left and match my interests?"
+            class="ai-chip rounded-full px-3 py-1 text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition cursor-pointer"
+          >
+            Filling Fast 🔥
+          </button>
+          <button
+            type="button"
+            data-ai-prompt="Show me my RSVP & saved events summary and what to do next"
+            class="ai-chip rounded-full px-3 py-1 text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition cursor-pointer"
+          >
+            My RSVP Check 📋
+          </button>
+        </div>
+      </div>
+
+      <!-- Messages Stream -->
+      <div id="aiMessagesList" class="flex-1 overflow-y-auto px-5 py-4 space-y-4"></div>
+
+      <!-- Composer -->
+      <form id="aiConciergeForm" class="p-4 border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900">
+        <div class="flex items-center gap-2">
+          <input
+            id="aiPromptInput"
+            type="text"
+            placeholder="Ask in English or Hinglish (e.g. hackathon tips ya music fest)..."
+            class="flex-1 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+          />
+          <button
+            id="sendAiPromptBtn"
+            type="submit"
+            class="rounded-xl px-4 py-2.5 text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-brand-500/25 transition cursor-pointer shrink-0"
+          >
+            Send
+          </button>
+        </div>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Floating AI Concierge Button -->
+  <button
+    id="floatingAiBtn"
+    type="button"
+    title="Open CampusConnect AI Assistant"
+    class="fixed bottom-5 left-5 z-40 inline-flex items-center gap-2 rounded-full px-4 py-3 text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 via-brand-600 to-teal-500 hover:from-indigo-500 hover:to-teal-400 text-white shadow-xl shadow-brand-600/30 ring-1 ring-white/25 transition hover:scale-105 cursor-pointer"
+  >
+    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+    </svg>
+    <span>AI Concierge</span>
+  </button>
 
   <!-- ===================================================================== -->
   <!-- 9. TOAST NOTIFICATION CONTAINER                                       -->
@@ -1176,15 +1312,28 @@
         rsvpIds: new Set(loadJson(STORAGE_KEYS.RSVPS, [])),
         customEvents: loadJson(STORAGE_KEYS.CUSTOM_EVENTS, []),
         authTab: 'login', // 'login' | 'signup'
+        aiHistory: [
+          {
+            role: 'assistant',
+            text: "Hey! I'm **CampusConnect AI**. Ask me in English or Hinglish about upcoming fests, hackathons, workshops, filling spots, or your RSVPs—and I can filter categories or open event details for you!",
+            actions: [
+              { type: 'filter_category', category: 'Hackathons & Tech', label: 'Filter: Hackathons & Tech' },
+              { type: 'filter_category', category: 'Cultural & Music', label: 'Filter: Cultural & Music' },
+            ],
+          },
+        ],
+        aiBusy: false,
       };
 
-      // ---------------------------------------------------------------------
-      // SAFE STORAGE HELPERS
-      // ---------------------------------------------------------------------
+      const GEMINI_MODEL = 'gemini-3-flash-preview';
+      const GEMINI_API_KEY = ''; // Injected automatically at runtime when empty
+
       function loadJson(key, fallback) {
         try {
           const raw = localStorage.getItem(key);
-          return raw ? JSON.parse(raw) : fallback;
+          if (raw === null || raw === undefined) return fallback;
+          const parsed = JSON.parse(raw);
+          return parsed !== null && parsed !== undefined ? parsed : fallback;
         } catch (err) {
           console.warn('Storage read error:', err);
           return fallback;
@@ -1673,13 +1822,22 @@
                 </div>
 
                 <!-- Card Footer Actions -->
-                <div class="px-5 pb-5 flex items-center gap-2.5">
+                <div class="px-5 pb-5 flex items-center gap-2">
                   <button
                     type="button"
                     data-detail-id="${escapeHtml(evt.id)}"
-                    class="detail-btn flex-1 rounded-xl py-2.5 px-3 text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition cursor-pointer"
+                    class="detail-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition cursor-pointer"
                   >
                     Details
+                  </button>
+
+                  <button
+                    type="button"
+                    data-smart-match-id="${escapeHtml(evt.id)}"
+                    title="Smart Match & Prep Tip with AI"
+                    class="smart-match-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-semibold bg-indigo-500/12 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25 transition cursor-pointer"
+                  >
+                    ✨ AI Match
                   </button>
 
                   <button
@@ -1691,7 +1849,7 @@
                         : 'bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-brand-500/20'
                     }"
                   >
-                    ${isRsvped ? 'RSVP Confirmed ✓' : 'RSVP Now'}
+                    ${isRsvped ? 'Going ✓' : 'RSVP'}
                   </button>
                 </div>
               </article>
@@ -1704,6 +1862,13 @@
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
             toggleSaveEvent(btn.getAttribute('data-save-id'));
+          });
+        });
+
+        grid.querySelectorAll('.smart-match-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            runEventSmartMatch(btn.getAttribute('data-smart-match-id'));
           });
         });
 
@@ -1878,7 +2043,15 @@
             }
 
             <div class="pt-3 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  id="modalSmartMatchBtn"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold bg-indigo-500/12 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25 transition cursor-pointer"
+                >
+                  <span>✨ Smart Match &amp; Prep Tip</span>
+                </button>
+
                 <button
                   id="modalSaveBtn"
                   type="button"
@@ -1908,6 +2081,8 @@
                 ${isRsvped ? 'RSVP Confirmed (Click to Cancel)' : 'Confirm RSVP'}
               </button>
             </div>
+
+            <div id="detailAiSmartMatchBox" class="hidden rounded-2xl p-4 bg-gradient-to-br from-indigo-500/10 via-brand-500/10 to-teal-500/10 border border-brand-500/25 text-xs sm:text-sm text-slate-700 dark:text-slate-200 space-y-1.5"></div>
           </div>
         `;
 
@@ -1915,6 +2090,7 @@
         modal.classList.add('flex');
 
         document.getElementById('closeDetailModalBtn').addEventListener('click', closeEventDetailModal);
+        document.getElementById('modalSmartMatchBtn').addEventListener('click', () => runEventSmartMatch(evt.id, true));
         document.getElementById('modalSaveBtn').addEventListener('click', () => toggleSaveEvent(evt.id));
         document.getElementById('modalRsvpBtn').addEventListener('click', () => toggleRsvpEvent(evt.id));
         document.getElementById('modalShareBtn').addEventListener('click', () => {
@@ -1931,19 +2107,61 @@
       }
 
       // ---------------------------------------------------------------------
-      // AUTH MODAL LOGIC
+      // AUTH, CREATE EVENT & UI HELPER FUNCTIONS
       // ---------------------------------------------------------------------
-      function openAuthModal(tab = 'login') {
-        state.authTab = tab;
-        const modal = document.getElementById('authModal');
+      function syncAuthTabs() {
+        const tabLogin = document.getElementById('tabLoginBtn');
+        const tabSignup = document.getElementById('tabSignupBtn');
+        const extraFields = document.getElementById('signupExtraFields');
+        const titleEl = document.getElementById('authModalTitle');
+        const subtitleEl = document.getElementById('authModalSubtitle');
+        const submitBtn = document.getElementById('submitAuthBtn');
         const errEl = document.getElementById('authErrorMsg');
+
         if (errEl) errEl.classList.add('hidden');
 
-        syncAuthTabs();
-        if (modal) {
-          modal.classList.remove('hidden');
-          modal.classList.add('flex');
+        const isSignup = state.authTab === 'signup';
+        if (tabLogin) {
+          tabLogin.className = `rounded-lg py-2 text-xs sm:text-sm font-semibold transition cursor-pointer ${
+            !isSignup
+              ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
+              : 'text-slate-600 dark:text-slate-400'
+          }`;
         }
+        if (tabSignup) {
+          tabSignup.className = `rounded-lg py-2 text-xs sm:text-sm font-semibold transition cursor-pointer ${
+            isSignup
+              ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
+              : 'text-slate-600 dark:text-slate-400'
+          }`;
+        }
+        if (extraFields) {
+          extraFields.classList.toggle('hidden', !isSignup);
+        }
+        if (titleEl) {
+          titleEl.textContent = isSignup ? 'Create Student Account' : 'Welcome to CampusConnect';
+        }
+        if (subtitleEl) {
+          subtitleEl.textContent = isSignup
+            ? 'Join your campus community to RSVP for fests, clubs & workshops.'
+            : 'Sign in with your college email to sync RSVPs and saved events.';
+        }
+        if (submitBtn) {
+          submitBtn.textContent = isSignup ? 'Create Account & Continue' : 'Sign In to CampusConnect';
+        }
+      }
+
+      function openAuthModal(tab = 'login') {
+        state.authTab = tab === 'signup' ? 'signup' : 'login';
+        syncAuthTabs();
+        const modal = document.getElementById('authModal');
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => {
+          const emailInput = document.getElementById('studentEmailInput');
+          if (emailInput) emailInput.focus();
+        }, 60);
       }
 
       function closeAuthModal() {
@@ -1953,58 +2171,25 @@
         modal.classList.remove('flex');
       }
 
-      function syncAuthTabs() {
-        const isLogin = state.authTab === 'login';
-        const loginTab = document.getElementById('tabLoginBtn');
-        const signupTab = document.getElementById('tabSignupBtn');
-        const extraFields = document.getElementById('signupExtraFields');
-        const submitBtn = document.getElementById('submitAuthBtn');
-        const titleEl = document.getElementById('authModalTitle');
-        const subEl = document.getElementById('authModalSubtitle');
-
-        if (loginTab && signupTab) {
-          loginTab.className = `rounded-lg py-2 text-xs sm:text-sm font-semibold transition cursor-pointer ${
-            isLogin
-              ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
-              : 'text-slate-600 dark:text-slate-400'
-          }`;
-          signupTab.className = `rounded-lg py-2 text-xs sm:text-sm font-semibold transition cursor-pointer ${
-            !isLogin
-              ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
-              : 'text-slate-600 dark:text-slate-400'
-          }`;
-        }
-
-        if (extraFields) extraFields.classList.toggle('hidden', isLogin);
-        if (titleEl) {
-          titleEl.textContent = isLogin ? 'Welcome back, Student' : 'Create Student Account';
-        }
-        if (subEl) {
-          subEl.textContent = isLogin
-            ? 'Sign in to manage your campus event RSVPs and bookmarks.'
-            : 'Join with your college details to RSVP and host campus events.';
-        }
-        if (submitBtn) {
-          submitBtn.textContent = isLogin ? 'Sign In to CampusConnect' : 'Create Student Account';
-        }
-      }
-
-      function completeLogin(userObj) {
-        state.user = userObj;
-        saveJson(STORAGE_KEYS.USER, userObj);
+      function completeLogin(profile) {
+        state.user = profile;
+        saveJson(STORAGE_KEYS.USER, profile);
         renderAuthHeader();
         closeAuthModal();
-        showToast(`Signed in as ${userObj.name}`, 'success');
+        const form = document.getElementById('authForm');
+        if (form) form.reset();
+        showToast(`Welcome, ${profile.name}!`, 'success');
       }
 
-      // ---------------------------------------------------------------------
-      // CREATE EVENT MODAL LOGIC
-      // ---------------------------------------------------------------------
       function openCreateEventModal() {
         const modal = document.getElementById('createEventModal');
         if (!modal) return;
         modal.classList.remove('hidden');
         modal.classList.add('flex');
+        setTimeout(() => {
+          const titleInput = document.getElementById('newEventTitle');
+          if (titleInput) titleInput.focus();
+        }, 60);
       }
 
       function closeCreateEventModal() {
@@ -2012,58 +2197,12 @@
         if (!modal) return;
         modal.classList.add('hidden');
         modal.classList.remove('flex');
-      }
-
-      // ---------------------------------------------------------------------
-      // TOAST & CLIPBOARD UTILITIES
-      // ---------------------------------------------------------------------
-      function showToast(message, variant = 'info') {
-        const container = document.getElementById('toastContainer');
-        if (!container) return;
-
-        const badgeMap = {
-          success: 'bg-emerald-500',
-          error: 'bg-rose-500',
-          dark: 'bg-indigo-500',
-          light: 'bg-amber-500',
-          info: 'bg-brand-500',
-        };
-
-        const toast = document.createElement('div');
-        toast.className =
-          'pointer-events-auto modal-anim flex items-center gap-3 rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 shadow-xl';
-
-        toast.innerHTML = `
-          <span class="h-2.5 w-2.5 rounded-full shrink-0 ${badgeMap[variant] || badgeMap.info}"></span>
-          <span class="leading-snug">${escapeHtml(message)}</span>
-        `;
-
-        container.appendChild(toast);
-
-        setTimeout(() => {
-          toast.classList.add('opacity-0', 'translate-y-2', 'transition-all', 'duration-300');
-          setTimeout(() => toast.remove(), 320);
-        }, 2800);
-      }
-
-      function copyToClipboard(text) {
-        try {
-          const tempInput = document.createElement('textarea');
-          tempInput.value = text;
-          tempInput.setAttribute('readonly', '');
-          tempInput.style.position = 'absolute';
-          tempInput.style.left = '-9999px';
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          document.execCommand('copy');
-          document.body.removeChild(tempInput);
-        } catch (err) {
-          console.warn('Clipboard copy fallback failed:', err);
-        }
+        const tipBanner = document.getElementById('aiHostTipBanner');
+        if (tipBanner) tipBanner.classList.add('hidden');
       }
 
       function escapeHtml(str) {
-        return String(str || '')
+        return String(str ?? '')
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
@@ -2071,10 +2210,546 @@
           .replace(/'/g, '&#39;');
       }
 
+      function copyToClipboard(text) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(() => {});
+          }
+          const helper = document.createElement('textarea');
+          helper.value = text;
+          helper.setAttribute('readonly', '');
+          helper.style.position = 'fixed';
+          helper.style.opacity = '0';
+          document.body.appendChild(helper);
+          helper.select();
+          document.execCommand('copy');
+          document.body.removeChild(helper);
+        } catch (err) {
+          console.warn('Clipboard copy fallback error:', err);
+        }
+      }
+
+      function showToast(message, variant = 'info') {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+
+        const styleMap = {
+          success: 'bg-emerald-950/95 text-emerald-100 border-emerald-500/40',
+          error: 'bg-rose-950/95 text-rose-100 border-rose-500/40',
+          dark: 'bg-slate-900/95 text-slate-100 border-slate-700',
+          light: 'bg-white/95 text-slate-900 border-slate-300',
+          info: 'bg-slate-900/95 text-white border-brand-500/40',
+        };
+
+        const toast = document.createElement('div');
+        toast.className = `pointer-events-auto rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold border shadow-xl backdrop-blur-md transition-all duration-300 ${
+          styleMap[variant] || styleMap.info
+        }`;
+        toast.textContent = message;
+
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => {
+            toast.remove();
+          }, 300);
+        }, 2800);
+      }
+
+      // ---------------------------------------------------------------------
+      // GEMINI AI SERVICE, CONCIERGE, SMART MATCH & HOST AUTO-FILL
+      // ---------------------------------------------------------------------
+      async function callGeminiWithRetry(payload, maxRetries = 2) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+        let delayMs = 800;
+
+        for (let attempt = 0; attempt <= maxRetries; attempt++) {
+          try {
+            const resp = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+
+            if (!resp.ok) {
+              throw new Error(`Gemini HTTP ${resp.status}`);
+            }
+
+            const data = await resp.json();
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!text) {
+              throw new Error('Empty Gemini response');
+            }
+            return text.trim();
+          } catch (err) {
+            if (attempt === maxRetries) {
+              throw err;
+            }
+            await new Promise((resolve) => setTimeout(resolve, delayMs));
+            delayMs *= 2;
+          }
+        }
+      }
+
+      function buildCampusContextSummary() {
+        const events = getAllEvents().map((e) => ({
+          id: e.id,
+          title: e.title,
+          category: e.category,
+          club: e.club,
+          date: e.dateLabel,
+          time: e.timeLabel,
+          venue: e.venue,
+          spotsLeft: Math.max(0, e.capacity - e.registeredCount),
+          isRsvped: state.rsvpIds.has(e.id),
+          isSaved: state.savedIds.has(e.id),
+          tags: e.tags || [],
+        }));
+
+        return {
+          student: state.user
+            ? { name: state.user.name, dept: state.user.dept, email: state.user.email }
+            : { name: 'Guest Student', dept: 'General Campus' },
+          rsvpCount: state.rsvpIds.size,
+          savedCount: state.savedIds.size,
+          activeCategory: state.selectedCategory,
+          events,
+        };
+      }
+
+      function generateLocalConciergeFallback(promptText) {
+        const lower = promptText.toLowerCase();
+        const all = getAllEvents();
+        const isHinglish = /\b(kya|batao|hai|ke|liye|mein|karo|fest|ya|aur|kahan)\b/i.test(lower);
+
+        let matched = all;
+        let suggestedCategory = null;
+
+        if (lower.includes('tech') || lower.includes('hack') || lower.includes('code') || lower.includes('ai') || lower.includes('robot')) {
+          matched = all.filter((e) => e.category === 'Hackathons & Tech' || e.category === 'Workshops');
+          suggestedCategory = 'Hackathons & Tech';
+        } else if (lower.includes('music') || lower.includes('cultur') || lower.includes('dance') || lower.includes('fest') || lower.includes('raga')) {
+          matched = all.filter((e) => e.category === 'Cultural & Music');
+          suggestedCategory = 'Cultural & Music';
+        } else if (lower.includes('sport') || lower.includes('basket') || lower.includes('match')) {
+          matched = all.filter((e) => e.category === 'Sports & Fests');
+          suggestedCategory = 'Sports & Fests';
+        } else if (lower.includes('rsvp') || lower.includes('saved') || lower.includes('bookmarked') || lower.includes('going')) {
+          const rsvpedEvents = all.filter((e) => state.rsvpIds.has(e.id));
+          const savedEvents = all.filter((e) => state.savedIds.has(e.id));
+          return {
+            text: isHinglish
+              ? `Abhi aapke **${rsvpedEvents.length} RSVPs** aur **${savedEvents.length} Bookmarked events** hain.${
+                  rsvpedEvents.length ? ' Registered: ' + rsvpedEvents.map((x) => x.title).join(', ') + '.' : ' Kisi bhi event card par RSVP dabakar seat lock kar sakte ho!'
+                }`
+              : `You currently have **${rsvpedEvents.length} confirmed RSVPs** and **${savedEvents.length} bookmarked events**.${
+                  rsvpedEvents.length ? ' Going to: ' + rsvpedEvents.map((x) => x.title).join(', ') + '.' : ' Tap RSVP on any event card to reserve your spot.'
+                }`,
+            actions: matched.slice(0, 2).map((e) => ({
+              type: 'open_event',
+              eventId: e.id,
+              label: `Open: ${e.title.slice(0, 24)}`,
+            })),
+          };
+        }
+
+        const top = matched.slice(0, 2);
+        const listText = top
+          .map(
+            (e) =>
+              `• **${e.title}** (${e.dateLabel}, ${e.venue}) — ${Math.max(0, e.capacity - e.registeredCount)} spots left`
+          )
+          .join('\n');
+
+        const text = isHinglish
+          ? `Campus feed ke hisab se ye options kaafi badhiya hain:\n${listText}\nKisi bhi event ka action button click karke direct filter ya details khol sakte ho.`
+          : `Based on current campus events, here are strong picks for you:\n${listText}\nUse the quick action buttons below to filter or inspect an event.`;
+
+        const actions = [];
+        if (suggestedCategory) {
+          actions.push({
+            type: 'filter_category',
+            category: suggestedCategory,
+            label: `Filter: ${suggestedCategory}`,
+          });
+        }
+        top.forEach((e) => {
+          actions.push({
+            type: 'open_event',
+            eventId: e.id,
+            label: `View: ${e.title.slice(0, 22)}`,
+          });
+        });
+
+        return { text, actions };
+      }
+
+      function inferActionsFromText(replyText) {
+        const actions = [];
+        const lower = replyText.toLowerCase();
+        const all = getAllEvents();
+
+        for (const cat of CATEGORIES) {
+          if (cat.id !== 'All Events' && lower.includes(cat.id.toLowerCase().split(' ')[0])) {
+            actions.push({ type: 'filter_category', category: cat.id, label: `Filter: ${cat.id}` });
+            break;
+          }
+        }
+
+        for (const evt of all) {
+          const shortTitle = evt.title.toLowerCase().slice(0, 18);
+          if (lower.includes(shortTitle) || lower.includes(evt.title.toLowerCase())) {
+            actions.push({ type: 'open_event', eventId: evt.id, label: `Open: ${evt.title.slice(0, 24)}` });
+            if (actions.length >= 3) break;
+          }
+        }
+
+        return actions.slice(0, 3);
+      }
+
+      function renderAiMessages() {
+        const list = document.getElementById('aiMessagesList');
+        if (!list) return;
+
+        list.innerHTML = state.aiHistory
+          .map((msg) => {
+            const isUser = msg.role === 'user';
+            const formattedBody = escapeHtml(msg.text)
+              .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+              .replace(/\n/g, '<br />');
+
+            const actionButtonsHtml =
+              !isUser && Array.isArray(msg.actions) && msg.actions.length
+                ? `<div class="mt-2.5 flex flex-wrap gap-1.5">
+                    ${msg.actions
+                      .map((act, idx) => {
+                        if (act.type === 'filter_category') {
+                          return `<button type="button" data-ai-act-idx="${idx}" data-act-type="filter" data-act-val="${escapeHtml(act.category)}" class="ai-msg-action rounded-lg px-2.5 py-1 text-[11px] font-semibold bg-brand-600/15 hover:bg-brand-600/25 text-brand-700 dark:text-brand-300 border border-brand-500/25 transition cursor-pointer">${escapeHtml(act.label)}</button>`;
+                        }
+                        return `<button type="button" data-ai-act-idx="${idx}" data-act-type="open" data-act-val="${escapeHtml(act.eventId)}" class="ai-msg-action rounded-lg px-2.5 py-1 text-[11px] font-semibold bg-teal-500/15 hover:bg-teal-500/25 text-teal-800 dark:text-teal-300 border border-teal-500/25 transition cursor-pointer">${escapeHtml(act.label)}</button>`;
+                      })
+                      .join('')}
+                  </div>`
+                : '';
+
+            return `
+              <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+                <div class="max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed ${
+                  isUser
+                    ? 'bg-brand-600 text-white rounded-br-sm shadow-sm'
+                    : 'bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 rounded-bl-sm border border-slate-200/70 dark:border-slate-700/70'
+                }">
+                  <div>${formattedBody}</div>
+                  ${actionButtonsHtml}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        if (state.aiBusy) {
+          list.innerHTML += `
+            <div class="flex justify-start">
+              <div class="rounded-2xl rounded-bl-sm px-4 py-3 text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200/70 dark:border-slate-700/70 flex items-center gap-2">
+                <span class="h-2 w-2 rounded-full bg-brand-500 animate-bounce"></span>
+                <span>Thinking across campus events...</span>
+              </div>
+            </div>
+          `;
+        }
+
+        list.querySelectorAll('.ai-msg-action').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const actType = btn.getAttribute('data-act-type');
+            const actVal = btn.getAttribute('data-act-val');
+            if (actType === 'filter') {
+              state.selectedCategory = actVal;
+              renderCategories();
+              renderEvents();
+              closeAiConcierge();
+              showToast(`Filtered by ${actVal}`, 'info');
+            } else if (actType === 'open') {
+              closeAiConcierge();
+              openEventDetailModal(actVal);
+            }
+          });
+        });
+
+        list.scrollTop = list.scrollHeight;
+      }
+
+      async function handleAiConciergePrompt(rawPrompt) {
+        const prompt = String(rawPrompt || '').trim();
+        if (!prompt || state.aiBusy) return;
+
+        state.aiHistory.push({ role: 'user', text: prompt, actions: [] });
+        state.aiBusy = true;
+        renderAiMessages();
+
+        const inputEl = document.getElementById('aiPromptInput');
+        if (inputEl) inputEl.value = '';
+
+        try {
+          const context = buildCampusContextSummary();
+          const systemInstruction =
+            'You are CampusConnect AI, a helpful college event concierge. Respond clearly and concisely in the same language style as the user (English or Hinglish/Hindi seamlessly). Use ONLY the provided JSON campus event context. Recommend relevant events with dates, venues, and spots left, and note any RSVP/bookmark status when relevant. Keep answers under 130 words.';
+
+          const payload = {
+            contents: [
+              {
+                role: 'user',
+                parts: [
+                  {
+                    text: `Campus Context:\n${JSON.stringify(context)}\n\nStudent Question: ${prompt}`,
+                  },
+                ],
+              },
+            ],
+            systemInstruction: {
+              parts: [{ text: systemInstruction }],
+            },
+          };
+
+          const aiText = await callGeminiWithRetry(payload);
+          const actions = inferActionsFromText(aiText);
+          state.aiHistory.push({ role: 'assistant', text: aiText, actions });
+        } catch (err) {
+          console.warn('AI Concierge fallback used:', err);
+          const fallback = generateLocalConciergeFallback(prompt);
+          state.aiHistory.push({
+            role: 'assistant',
+            text: fallback.text,
+            actions: fallback.actions,
+          });
+        } finally {
+          state.aiBusy = false;
+          renderAiMessages();
+        }
+      }
+
+      function openAiConcierge() {
+        const backdrop = document.getElementById('aiConciergeBackdrop');
+        if (!backdrop) return;
+        backdrop.classList.remove('hidden');
+        backdrop.classList.add('flex');
+        renderAiMessages();
+        setTimeout(() => {
+          const inp = document.getElementById('aiPromptInput');
+          if (inp) inp.focus();
+        }, 80);
+      }
+
+      function closeAiConcierge() {
+        const backdrop = document.getElementById('aiConciergeBackdrop');
+        if (!backdrop) return;
+        backdrop.classList.add('hidden');
+        backdrop.classList.remove('flex');
+      }
+
+      async function runEventSmartMatch(eventId, insideDetailModal = false) {
+        const evt = getAllEvents().find((item) => item.id === eventId);
+        if (!evt) return;
+
+        const spotsLeft = Math.max(0, evt.capacity - evt.registeredCount);
+        const studentLabel = state.user ? `${state.user.name} (${state.user.dept})` : 'a campus student';
+        const rsvpStatus = state.rsvpIds.has(evt.id) ? 'already RSVP’d' : 'not RSVP’d yet';
+
+        const localSummary = `**Smart Match for ${studentLabel}:** "${evt.title}" aligns with **${evt.category}** (${(evt.tags || []).slice(0, 2).join(', ') || 'Campus Life'}) and has **${spotsLeft} spots remaining** (${rsvpStatus}). **Quick Prep Tip:** Arrive 15 minutes early at ${evt.venue} and keep your student ID handy.`;
+
+        let finalHtml = '';
+        try {
+          const payload = {
+            contents: [
+              {
+                role: 'user',
+                parts: [
+                  {
+                    text: `Student profile: ${studentLabel}, ${state.rsvpIds.size} active RSVPs, ${rsvpStatus} for this event. Event: ${evt.title} (${evt.category}, hosted by ${evt.club}, ${evt.dateLabel}, ${evt.venue}, ${spotsLeft} spots left, tags: ${(evt.tags || []).join(', ')}). Write a crisp 2-sentence Smart Match fit explanation followed by a 1-sentence actionable Prep Tip.`,
+                  },
+                ],
+              },
+            ],
+            systemInstruction: {
+              parts: [{ text: 'Be concise, energetic, and practical for a college student. Do not use markdown tables.' }],
+            },
+          };
+
+          const aiReply = await callGeminiWithRetry(payload);
+          finalHtml = `
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-display font-bold text-indigo-700 dark:text-indigo-300">✨ AI Smart Match &amp; Prep Tip</span>
+              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(evt.title)}</span>
+            </div>
+            <p class="leading-relaxed">${escapeHtml(aiReply).replace(/\n/g, '<br />')}</p>
+          `;
+        } catch (err) {
+          console.warn('Smart Match fallback:', err);
+          finalHtml = `
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-display font-bold text-indigo-700 dark:text-indigo-300">✨ Smart Match (Instant Guide)</span>
+            </div>
+            <p class="leading-relaxed">${escapeHtml(localSummary).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>
+          `;
+        }
+
+        if (insideDetailModal) {
+          const box = document.getElementById('detailAiSmartMatchBox');
+          if (box) {
+            box.innerHTML = finalHtml;
+            box.classList.remove('hidden');
+          }
+        } else {
+          openEventDetailModal(evt.id);
+          const box = document.getElementById('detailAiSmartMatchBox');
+          if (box) {
+            box.innerHTML = finalHtml;
+            box.classList.remove('hidden');
+          }
+        }
+      }
+
+      async function handleAiEnhanceHostEvent() {
+        const titleEl = document.getElementById('newEventTitle');
+        const categoryEl = document.getElementById('newEventCategory');
+        const clubEl = document.getElementById('newEventClub');
+        const dateEl = document.getElementById('newEventDate');
+        const venueEl = document.getElementById('newEventVenue');
+        const descEl = document.getElementById('newEventDesc');
+        const tagsEl = document.getElementById('newEventTags');
+        const capEl = document.getElementById('newEventCapacity');
+        const tipBanner = document.getElementById('aiHostTipBanner');
+        const btn = document.getElementById('aiEnhanceEventBtn');
+        const labelEl = document.getElementById('aiEnhanceBtnLabel');
+
+        const title = titleEl ? titleEl.value.trim() : '';
+        const category = categoryEl ? categoryEl.value : 'Hackathons & Tech';
+        const club = clubEl ? clubEl.value.trim() : 'Student Club';
+        const date = dateEl ? dateEl.value.trim() : 'Upcoming Campus Date';
+        const venue = venueEl ? venueEl.value.trim() : 'Main Campus Venue';
+        const currentDesc = descEl ? descEl.value.trim() : '';
+
+        if (!title && !currentDesc) {
+          showToast('Enter an Event Title or rough draft first so AI can generate it.', 'info');
+          if (titleEl) titleEl.focus();
+          return;
+        }
+
+        if (btn) btn.disabled = true;
+        if (labelEl) labelEl.textContent = 'Generating...';
+
+        try {
+          const payload = {
+            contents: [
+              {
+                role: 'user',
+                parts: [
+                  {
+                    text: `Create a compelling college event listing for Title: "${title || 'Campus Event'}", Category: "${category}", Club: "${club}", Date: "${date}", Venue: "${venue}", Rough Notes: "${currentDesc || 'None'}". Return ONLY valid JSON with keys: "description" (2-3 engaging sentences for students), "tags" (array of 3 short strings), and "capacityTip" (1 short sentence on ideal seat capacity and turnout).`,
+                  },
+                ],
+              },
+            ],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'OBJECT',
+                properties: {
+                  description: { type: 'STRING' },
+                  tags: { type: 'ARRAY', items: { type: 'STRING' } },
+                  capacityTip: { type: 'STRING' },
+                },
+                propertyOrdering: ['description', 'tags', 'capacityTip'],
+              },
+            },
+          };
+
+          const rawJson = await callGeminiWithRetry(payload);
+          const parsed = JSON.parse(rawJson);
+
+          if (descEl && parsed.description) descEl.value = parsed.description;
+          if (tagsEl && Array.isArray(parsed.tags) && parsed.tags.length) {
+            tagsEl.value = parsed.tags.slice(0, 4).join(', ');
+          }
+          if (tipBanner && parsed.capacityTip) {
+            tipBanner.innerHTML = `<strong>AI Capacity &amp; Turnout Tip:</strong> ${escapeHtml(parsed.capacityTip)}`;
+            tipBanner.classList.remove('hidden');
+          }
+          showToast('AI polished description, tags & capacity tip!', 'success');
+        } catch (err) {
+          console.warn('Host AI fallback used:', err);
+          const cleanTitle = title || 'Campus Session';
+          const fallbackDesc =
+            currentDesc && currentDesc.length > 15
+              ? `${currentDesc} Organized by ${club} at ${venue} on ${date}—open to curious students across campus with live interaction and peer networking.`
+              : `Join ${club} for ${cleanTitle} on ${date} at ${venue}. Designed for students to collaborate, gain practical takeaways, and connect with peers across departments.`;
+
+          const categoryTagMap = {
+            'Hackathons & Tech': ['Build Sprint', 'Live Demos', 'Tech Community'],
+            'Cultural & Music': ['Live Stage', 'Campus Night', 'Open Crowd'],
+            'Workshops': ['Hands-On', 'Practical Skills', 'Certificate'],
+            'Sports & Fests': ['Tournament', 'Team Spirit', 'Campus Arena'],
+            'Seminars & Clubs': ['Speaker Session', 'Networking', 'Club Meet'],
+          };
+
+          if (descEl) descEl.value = fallbackDesc;
+          if (tagsEl && !tagsEl.value.trim()) {
+            tagsEl.value = (categoryTagMap[category] || ['Campus Event', 'Student Hub']).join(', ');
+          }
+          const currentCap = capEl ? parseInt(capEl.value, 10) || 120 : 120;
+          if (tipBanner) {
+            tipBanner.innerHTML = `<strong>AI Capacity Tip:</strong> For ${category} at ${venue}, ${currentCap} seats works well—open a waitlist once 85% full to boost attendance reliability.`;
+            tipBanner.classList.remove('hidden');
+          }
+          showToast('Generated polished draft & tags for your event!', 'success');
+        } finally {
+          if (btn) btn.disabled = false;
+          if (labelEl) labelEl.textContent = 'AI Auto-Fill & Polish';
+        }
+      }
+
       // ---------------------------------------------------------------------
       // EVENT LISTENERS WIRING
       // ---------------------------------------------------------------------
       function bindEvents() {
+        // AI Concierge controls
+        const openAiHeader = document.getElementById('openAiConciergeBtn');
+        const openAiFloating = document.getElementById('floatingAiBtn');
+        const closeAiBtn = document.getElementById('closeAiConciergeBtn');
+        const aiBackdrop = document.getElementById('aiConciergeBackdrop');
+        const aiForm = document.getElementById('aiConciergeForm');
+
+        if (openAiHeader) openAiHeader.addEventListener('click', openAiConcierge);
+        if (openAiFloating) openAiFloating.addEventListener('click', openAiConcierge);
+        if (closeAiBtn) closeAiBtn.addEventListener('click', closeAiConcierge);
+
+        if (aiBackdrop) {
+          aiBackdrop.addEventListener('click', (e) => {
+            if (e.target === aiBackdrop) closeAiConcierge();
+          });
+        }
+
+        document.querySelectorAll('.ai-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const prompt = chip.getAttribute('data-ai-prompt');
+            handleAiConciergePrompt(prompt);
+          });
+        });
+
+        if (aiForm) {
+          aiForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inp = document.getElementById('aiPromptInput');
+            if (inp) handleAiConciergePrompt(inp.value);
+          });
+        }
+
+        // AI Auto-Fill in Host Event Modal
+        const aiEnhanceBtn = document.getElementById('aiEnhanceEventBtn');
+        if (aiEnhanceBtn) {
+          aiEnhanceBtn.addEventListener('click', handleAiEnhanceHostEvent);
+        }
+
         // Intro controls
         const skipBtn = document.getElementById('skipIntroBtn');
         if (skipBtn) skipBtn.addEventListener('click', dismissIntro);
@@ -2323,6 +2998,7 @@
             closeEventDetailModal();
             closeAuthModal();
             closeCreateEventModal();
+            closeAiConcierge();
           }
         });
       }
