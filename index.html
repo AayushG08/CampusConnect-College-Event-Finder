@@ -479,9 +479,15 @@
                 <p id="statRsvpCount" class="font-display text-xl sm:text-2xl font-bold text-brand-700 dark:text-brand-300">0</p>
                 <p class="text-[11px] sm:text-xs font-medium text-brand-700/80 dark:text-brand-300/80 mt-0.5">Your RSVPs</p>
               </div>
-              <div class="rounded-xl p-3 bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200/60 dark:border-emerald-800/50">
-                <p id="statSavedCount" class="font-display text-xl sm:text-2xl font-bold text-emerald-700 dark:text-emerald-300">0</p>
-                <p class="text-[11px] sm:text-xs font-medium text-emerald-700/80 dark:text-emerald-300/80 mt-0.5">Bookmarked</p>
+              <div
+                id="openRosterCardBtn"
+                role="button"
+                tabindex="0"
+                title="View all registered participants & hackathon teams"
+                class="rounded-xl p-3 bg-emerald-50/70 hover:bg-emerald-100/80 dark:bg-emerald-950/35 dark:hover:bg-emerald-950/55 border border-emerald-200/60 dark:border-emerald-800/50 transition cursor-pointer"
+              >
+                <p id="statTotalRegistrations" class="font-display text-xl sm:text-2xl font-bold text-emerald-700 dark:text-emerald-300">0</p>
+                <p class="text-[11px] sm:text-xs font-medium text-emerald-700/80 dark:text-emerald-300/80 mt-0.5">Registered List →</p>
               </div>
             </div>
           </div>
@@ -817,6 +823,240 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- 7B. REGISTRATION DETAILS MODAL (HACKATHON & EVENT SIGN-UP FORM)       -->
+  <!-- ===================================================================== -->
+  <div
+    id="registerEventModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="regModalTitle"
+  >
+    <div class="modal-anim relative w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+      <div class="h-2 w-full bg-gradient-to-r from-brand-600 via-indigo-500 to-accent-500"></div>
+      <div class="p-6 sm:p-7">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <span id="regEventBadge" class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-brand-500/10 text-brand-700 dark:text-brand-300">
+              Event Registration
+            </span>
+            <h3 id="regModalTitle" class="mt-1.5 font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+              Register for Event
+            </h3>
+            <p id="regModalSubtitle" class="mt-0.5 text-xs text-slate-500 dark:text-slate-400"></p>
+          </div>
+          <button
+            id="closeRegisterModalBtn"
+            type="button"
+            class="rounded-xl p-2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+            aria-label="Close registration form"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="registerEventForm" class="space-y-3.5" novalidate>
+          <input type="hidden" id="regTargetEventId" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="regFullName" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                Participant Name *
+              </label>
+              <input
+                id="regFullName"
+                type="text"
+                required
+                placeholder="e.g. Aarav Sharma"
+                class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+              />
+            </div>
+
+            <div>
+              <label for="regRollNo" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                Roll No. / Student ID *
+              </label>
+              <input
+                id="regRollNo"
+                type="text"
+                required
+                placeholder="e.g. 23CSE108"
+                class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="regEmail" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                College Email *
+              </label>
+              <input
+                id="regEmail"
+                type="email"
+                required
+                placeholder="student@campus.edu.in"
+                class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+              />
+            </div>
+
+            <div>
+              <label for="regDeptYear" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                Department &amp; Year *
+              </label>
+              <input
+                id="regDeptYear"
+                type="text"
+                required
+                placeholder="e.g. CSE • 3rd Year"
+                class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+              />
+            </div>
+          </div>
+
+          <!-- Hackathon / Technical Extra Fields -->
+          <div id="regHackathonExtra" class="hidden rounded-2xl p-3.5 bg-indigo-500/8 dark:bg-indigo-950/40 border border-indigo-500/25 space-y-3">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+              Hackathon Team &amp; Tech Details
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="regTeamName" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Team Name *
+                </label>
+                <input
+                  id="regTeamName"
+                  type="text"
+                  placeholder="e.g. NeuralNinjas"
+                  class="w-full rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-950 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+                />
+              </div>
+              <div>
+                <label for="regTeamSize" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Team Size
+                </label>
+                <select
+                  id="regTeamSize"
+                  class="w-full rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-950 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+                >
+                  <option value="Solo (1)">Solo (1)</option>
+                  <option value="Duo (2)">Duo (2)</option>
+                  <option value="Squad (3)">Squad (3)</option>
+                  <option value="Full Team (4)">Full Team (4)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="regTechStack" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                Primary Stack / Track *
+              </label>
+              <input
+                id="regTechStack"
+                type="text"
+                placeholder="e.g. React, Python, Gemini API, IoT"
+                class="w-full rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-950 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="regNotes" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Notes / Requirements (Optional)
+            </label>
+            <input
+              id="regNotes"
+              type="text"
+              placeholder="e.g. Need power strip, dietary preference, or role note"
+              class="w-full rounded-xl px-3.5 py-2 text-sm bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+            />
+          </div>
+
+          <p id="regErrorMsg" class="hidden text-xs font-medium text-rose-600 dark:text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3 py-2"></p>
+
+          <div class="flex items-center justify-end gap-2.5 pt-2">
+            <button
+              id="cancelRegisterBtn"
+              type="button"
+              class="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="rounded-xl px-5 py-2.5 text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-brand-500/25 transition cursor-pointer"
+            >
+              Complete Registration
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 7C. REGISTERED PARTICIPANTS ROSTER MODAL                              -->
+  <!-- ===================================================================== -->
+  <div
+    id="registeredRosterModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="rosterModalTitle"
+  >
+    <div class="modal-anim relative w-full max-w-3xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+      <div class="h-2 w-full bg-gradient-to-r from-emerald-500 via-teal-500 to-brand-600"></div>
+      <div class="p-6 sm:p-7">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300">
+              Live Participant Directory
+            </span>
+            <h3 id="rosterModalTitle" class="mt-1.5 font-display text-2xl font-bold text-slate-900 dark:text-white">
+              Registered Participants &amp; Teams
+            </h3>
+            <p class="mt-0.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              View everyone registered across campus events and hackathons.
+            </p>
+          </div>
+          <button
+            id="closeRosterModalBtn"
+            type="button"
+            class="rounded-xl p-2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+            aria-label="Close registered participants modal"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Event Selector Filter inside Roster Modal -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+          <div class="flex-1">
+            <label for="rosterEventFilterSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+              Filter by Event
+            </label>
+            <select
+              id="rosterEventFilterSelect"
+              class="w-full rounded-xl px-3.5 py-2.5 text-sm font-medium bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+            ></select>
+          </div>
+          <div class="flex items-end">
+            <span id="rosterSummaryBadge" class="inline-flex items-center rounded-xl px-3.5 py-2.5 text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              0 entries
+            </span>
+          </div>
+        </div>
+
+        <!-- Roster Entries Container -->
+        <div id="rosterEntriesContainer" class="max-h-[58vh] overflow-y-auto space-y-3 pr-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- 8. CREATE / HOST NEW EVENT MODAL                                      -->
   <!-- ===================================================================== -->
   <div
@@ -1141,6 +1381,7 @@
         USER: 'campusconnect_user_v1',
         SAVED: 'campusconnect_saved_events_v1',
         RSVPS: 'campusconnect_rsvp_events_v1',
+        REGISTRATIONS: 'campusconnect_registrations_v1',
         CUSTOM_EVENTS: 'campusconnect_custom_events_v1',
       };
 
@@ -1310,6 +1551,38 @@
         user: loadJson(STORAGE_KEYS.USER, null),
         savedIds: new Set(loadJson(STORAGE_KEYS.SAVED, [])),
         rsvpIds: new Set(loadJson(STORAGE_KEYS.RSVPS, [])),
+        registrations: loadJson(STORAGE_KEYS.REGISTRATIONS, [
+          {
+            id: 'reg-seed-1',
+            eventId: 'evt-codesprint-24',
+            eventTitle: 'CodeSprint 24h National Hackathon',
+            isHackathon: true,
+            name: 'Riya Kapoor',
+            rollNo: '23CSE042',
+            email: 'riya.kapoor@campus.edu.in',
+            deptYear: 'CSE • 3rd Year',
+            teamName: 'ByteCrafters',
+            teamSize: 'Squad (3)',
+            techStack: 'Next.js, FastAPI, Gemini AI',
+            notes: 'Need power extension near Lab 1',
+            registeredAt: 'Dec 18, 2026',
+          },
+          {
+            id: 'reg-seed-2',
+            eventId: 'evt-rhythm-raga',
+            eventTitle: 'Rhythm & Raga — Monsoon Cultural Night',
+            isHackathon: false,
+            name: 'Kabir Mehta',
+            rollNo: '24ECE019',
+            email: 'kabir.mehta@campus.edu.in',
+            deptYear: 'ECE • 2nd Year',
+            teamName: '',
+            teamSize: '',
+            techStack: '',
+            notes: 'Attending with music club friends',
+            registeredAt: 'Dec 18, 2026',
+          },
+        ]),
         customEvents: loadJson(STORAGE_KEYS.CUSTOM_EVENTS, []),
         authTab: 'login', // 'login' | 'signup'
         aiHistory: [
@@ -1644,11 +1917,11 @@
       function renderStats() {
         const totalEl = document.getElementById('statTotalEvents');
         const rsvpEl = document.getElementById('statRsvpCount');
-        const savedEl = document.getElementById('statSavedCount');
+        const regListEl = document.getElementById('statTotalRegistrations');
 
         if (totalEl) totalEl.textContent = String(getAllEvents().length);
         if (rsvpEl) rsvpEl.textContent = String(state.rsvpIds.size);
-        if (savedEl) savedEl.textContent = String(state.savedIds.size);
+        if (regListEl) regListEl.textContent = String(state.registrations.length);
       }
 
       function renderCategories() {
@@ -1849,7 +2122,7 @@
                         : 'bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-brand-500/20'
                     }"
                   >
-                    ${isRsvped ? 'Going ✓' : 'RSVP'}
+                    ${isRsvped ? 'Going ✓ (Cancel)' : 'Register'}
                   </button>
                 </div>
               </article>
@@ -1857,7 +2130,6 @@
           })
           .join('');
 
-        // Attach card action listeners
         grid.querySelectorAll('.save-btn').forEach((btn) => {
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -1865,10 +2137,17 @@
           });
         });
 
+        grid.querySelectorAll('.detail-btn, .event-title-link').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openEventDetailModal(el.getAttribute('data-detail-id'));
+          });
+        });
+
         grid.querySelectorAll('.smart-match-btn').forEach((btn) => {
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
-            runEventSmartMatch(btn.getAttribute('data-smart-match-id'));
+            runEventSmartMatch(btn.getAttribute('data-smart-match-id'), false);
           });
         });
 
@@ -1878,37 +2157,6 @@
             toggleRsvpEvent(btn.getAttribute('data-rsvp-id'));
           });
         });
-
-        grid.querySelectorAll('[data-detail-id]').forEach((el) => {
-          el.addEventListener('click', () => {
-            openEventDetailModal(el.getAttribute('data-detail-id'));
-          });
-        });
-      }
-
-      // ---------------------------------------------------------------------
-      // BOOKMARK & RSVP ACTIONS
-      // ---------------------------------------------------------------------
-      function toggleSaveEvent(eventId) {
-        const evt = getAllEvents().find((item) => item.id === eventId);
-        if (!evt) return;
-
-        if (state.savedIds.has(eventId)) {
-          state.savedIds.delete(eventId);
-          showToast(`Removed "${evt.title}" from bookmarks`, 'info');
-        } else {
-          state.savedIds.add(eventId);
-          showToast(`Bookmarked "${evt.title}"`, 'success');
-        }
-
-        saveJson(STORAGE_KEYS.SAVED, Array.from(state.savedIds));
-        renderEvents();
-
-        // Refresh modal if currently open
-        const modal = document.getElementById('eventDetailModal');
-        if (modal && !modal.classList.contains('hidden')) {
-          openEventDetailModal(eventId);
-        }
       }
 
       function toggleRsvpEvent(eventId) {
@@ -1917,26 +2165,184 @@
 
         if (state.rsvpIds.has(eventId)) {
           state.rsvpIds.delete(eventId);
+          state.registrations = state.registrations.filter((r) => r.eventId !== eventId);
+          saveJson(STORAGE_KEYS.REGISTRATIONS, state.registrations);
           evt.registeredCount = Math.max(0, evt.registeredCount - 1);
-          showToast(`Cancelled RSVP for "${evt.title}"`, 'info');
+          saveJson(STORAGE_KEYS.RSVPS, Array.from(state.rsvpIds));
+          showToast(`Cancelled registration for "${evt.title}"`, 'info');
+          renderEvents();
+
+          const modal = document.getElementById('eventDetailModal');
+          if (modal && !modal.classList.contains('hidden')) {
+            openEventDetailModal(eventId);
+          }
         } else {
           if (evt.registeredCount >= evt.capacity) {
             showToast('Sorry, this event is at full capacity!', 'error');
             return;
           }
-          state.rsvpIds.add(eventId);
-          evt.registeredCount += 1;
-          const who = state.user ? state.user.name.split(' ')[0] : 'Student';
-          showToast(`RSVP confirmed for ${who} • ${evt.title}`, 'success');
+          openRegisterEventModal(eventId);
+        }
+      }
+
+      function toggleSaveEvent(eventId) {
+        const evt = getAllEvents().find((item) => item.id === eventId);
+        if (!evt) return;
+
+        if (state.savedIds.has(eventId)) {
+          state.savedIds.delete(eventId);
+          showToast(`Removed bookmark for "${evt.title}"`, 'info');
+        } else {
+          state.savedIds.add(eventId);
+          showToast(`Bookmarked "${evt.title}"`, 'success');
         }
 
-        saveJson(STORAGE_KEYS.RSVPS, Array.from(state.rsvpIds));
+        saveJson(STORAGE_KEYS.SAVED, Array.from(state.savedIds));
         renderEvents();
 
         const modal = document.getElementById('eventDetailModal');
         if (modal && !modal.classList.contains('hidden')) {
           openEventDetailModal(eventId);
         }
+      }
+
+      function isHackathonEvent(evt) {
+        const combined = `${evt.title || ''} ${evt.category || ''} ${(evt.tags || []).join(' ')}`.toLowerCase();
+        return combined.includes('hackathon') || combined.includes('codesprint') || combined.includes('sprint');
+      }
+
+      function openRegisterEventModal(eventId) {
+        const evt = getAllEvents().find((item) => item.id === eventId);
+        const modal = document.getElementById('registerEventModal');
+        if (!evt || !modal) return;
+
+        const isHack = isHackathonEvent(evt);
+        document.getElementById('regTargetEventId').value = evt.id;
+        document.getElementById('regEventBadge').textContent = isHack
+          ? 'Hackathon & Team Registration'
+          : `${evt.category} Registration`;
+        document.getElementById('regModalTitle').textContent = `Register: ${evt.title}`;
+        document.getElementById('regModalSubtitle').textContent =
+          `${evt.dateLabel} • ${evt.venue} (${Math.max(0, evt.capacity - evt.registeredCount)} spots left)`;
+
+        const hackSection = document.getElementById('regHackathonExtra');
+        if (hackSection) {
+          hackSection.classList.toggle('hidden', !isHack);
+        }
+
+        const errEl = document.getElementById('regErrorMsg');
+        if (errEl) errEl.classList.add('hidden');
+
+        // Pre-fill from logged-in student profile if available
+        if (state.user) {
+          const nameInp = document.getElementById('regFullName');
+          const emailInp = document.getElementById('regEmail');
+          const deptInp = document.getElementById('regDeptYear');
+          if (nameInp && !nameInp.value) nameInp.value = state.user.name || '';
+          if (emailInp && !emailInp.value) emailInp.value = state.user.email || '';
+          if (deptInp && !deptInp.value) deptInp.value = state.user.dept || '';
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeRegisterEventModal() {
+        const modal = document.getElementById('registerEventModal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function openRegisteredRosterModal(selectedEventId = 'all') {
+        const modal = document.getElementById('registeredRosterModal');
+        const selectEl = document.getElementById('rosterEventFilterSelect');
+        if (!modal || !selectEl) return;
+
+        const allEvents = getAllEvents();
+        selectEl.innerHTML = [
+          `<option value="all">All Events (${state.registrations.length} total)</option>`,
+          ...allEvents.map((evt) => {
+            const count = state.registrations.filter((r) => r.eventId === evt.id).length;
+            return `<option value="${escapeHtml(evt.id)}">${escapeHtml(evt.title)} (${count})</option>`;
+          }),
+        ].join('');
+
+        selectEl.value = selectedEventId && Array.from(selectEl.options).some((o) => o.value === selectedEventId)
+          ? selectedEventId
+          : 'all';
+
+        renderRosterEntries();
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeRegisteredRosterModal() {
+        const modal = document.getElementById('registeredRosterModal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function renderRosterEntries() {
+        const selectEl = document.getElementById('rosterEventFilterSelect');
+        const container = document.getElementById('rosterEntriesContainer');
+        const badgeEl = document.getElementById('rosterSummaryBadge');
+        if (!container) return;
+
+        const filterVal = selectEl ? selectEl.value : 'all';
+        const rows =
+          filterVal === 'all'
+            ? state.registrations
+            : state.registrations.filter((r) => r.eventId === filterVal);
+
+        if (badgeEl) {
+          badgeEl.textContent = `${rows.length} ${rows.length === 1 ? 'registration' : 'registrations'}`;
+        }
+
+        if (rows.length === 0) {
+          container.innerHTML = `
+            <div class="rounded-2xl p-8 text-center bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800">
+              <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">No registrations recorded yet for this selection.</p>
+              <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Click "Register" on any event card to submit participant or hackathon team details.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = rows
+          .map(
+            (reg) => `
+            <div class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-950/75 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white">${escapeHtml(reg.name)}</span>
+                  <span class="rounded-md px-2 py-0.5 text-[11px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${escapeHtml(reg.rollNo)}</span>
+                  <span class="rounded-md px-2 py-0.5 text-[11px] font-semibold bg-brand-500/12 text-brand-700 dark:text-brand-300">${escapeHtml(reg.deptYear)}</span>
+                  ${
+                    reg.isHackathon && reg.teamName
+                      ? `<span class="rounded-md px-2 py-0.5 text-[11px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">Team: ${escapeHtml(reg.teamName)} (${escapeHtml(reg.teamSize || 'Team')})</span>`
+                      : ''
+                  }
+                </div>
+                <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                  Event: ${escapeHtml(reg.eventTitle)}
+                </p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                  ${escapeHtml(reg.email)}${reg.techStack ? ` • Stack: <strong class="text-slate-700 dark:text-slate-200">${escapeHtml(reg.techStack)}</strong>` : ''}
+                </p>
+                ${
+                  reg.notes
+                    ? `<p class="text-xs text-slate-600 dark:text-slate-300 italic">Note: "${escapeHtml(reg.notes)}"</p>`
+                    : ''
+                }
+              </div>
+              <span class="text-[11px] font-medium text-slate-400 shrink-0">${escapeHtml(reg.registeredAt || '')}</span>
+            </div>
+          `
+          )
+          .join('');
       }
 
       // ---------------------------------------------------------------------
@@ -2053,6 +2459,14 @@
                 </button>
 
                 <button
+                  id="modalViewRosterBtn"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold bg-emerald-500/12 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 transition cursor-pointer"
+                >
+                  <span>Registered List (${state.registrations.filter((r) => r.eventId === evt.id).length})</span>
+                </button>
+
+                <button
                   id="modalSaveBtn"
                   type="button"
                   class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
@@ -2078,7 +2492,7 @@
                     : 'bg-brand-600 hover:bg-brand-700 text-white shadow-lg shadow-brand-500/25'
                 }"
               >
-                ${isRsvped ? 'RSVP Confirmed (Click to Cancel)' : 'Confirm RSVP'}
+                ${isRsvped ? 'Registered ✓ (Click to Cancel)' : 'Register Now'}
               </button>
             </div>
 
@@ -2091,6 +2505,10 @@
 
         document.getElementById('closeDetailModalBtn').addEventListener('click', closeEventDetailModal);
         document.getElementById('modalSmartMatchBtn').addEventListener('click', () => runEventSmartMatch(evt.id, true));
+        document.getElementById('modalViewRosterBtn').addEventListener('click', () => {
+          closeEventDetailModal();
+          openRegisteredRosterModal(evt.id);
+        });
         document.getElementById('modalSaveBtn').addEventListener('click', () => toggleSaveEvent(evt.id));
         document.getElementById('modalRsvpBtn').addEventListener('click', () => toggleRsvpEvent(evt.id));
         document.getElementById('modalShareBtn').addEventListener('click', () => {
@@ -2712,6 +3130,113 @@
       // EVENT LISTENERS WIRING
       // ---------------------------------------------------------------------
       function bindEvents() {
+        // Registered Roster card & modal wiring
+        const rosterCard = document.getElementById('openRosterCardBtn');
+        const closeRosterBtn = document.getElementById('closeRosterModalBtn');
+        const rosterModal = document.getElementById('registeredRosterModal');
+        const rosterSelect = document.getElementById('rosterEventFilterSelect');
+
+        if (rosterCard) {
+          rosterCard.addEventListener('click', () => openRegisteredRosterModal('all'));
+          rosterCard.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openRegisteredRosterModal('all');
+            }
+          });
+        }
+        if (closeRosterBtn) closeRosterBtn.addEventListener('click', closeRegisteredRosterModal);
+        if (rosterModal) {
+          rosterModal.addEventListener('click', (e) => {
+            if (e.target === rosterModal) closeRegisteredRosterModal();
+          });
+        }
+        if (rosterSelect) {
+          rosterSelect.addEventListener('change', renderRosterEntries);
+        }
+
+        // Registration Form modal wiring
+        const closeRegBtn = document.getElementById('closeRegisterModalBtn');
+        const cancelRegBtn = document.getElementById('cancelRegisterBtn');
+        const regModal = document.getElementById('registerEventModal');
+        const regForm = document.getElementById('registerEventForm');
+
+        if (closeRegBtn) closeRegBtn.addEventListener('click', closeRegisterEventModal);
+        if (cancelRegBtn) cancelRegBtn.addEventListener('click', closeRegisterEventModal);
+        if (regModal) {
+          regModal.addEventListener('click', (e) => {
+            if (e.target === regModal) closeRegisterEventModal();
+          });
+        }
+
+        if (regForm) {
+          regForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const errEl = document.getElementById('regErrorMsg');
+            const eventId = document.getElementById('regTargetEventId').value;
+            const evt = getAllEvents().find((item) => item.id === eventId);
+            if (!evt) return;
+
+            const nameVal = document.getElementById('regFullName').value.trim();
+            const rollVal = document.getElementById('regRollNo').value.trim();
+            const emailVal = document.getElementById('regEmail').value.trim();
+            const deptVal = document.getElementById('regDeptYear').value.trim();
+            const isHack = isHackathonEvent(evt);
+            const teamNameVal = document.getElementById('regTeamName').value.trim();
+            const teamSizeVal = document.getElementById('regTeamSize').value;
+            const techStackVal = document.getElementById('regTechStack').value.trim();
+            const notesVal = document.getElementById('regNotes').value.trim();
+
+            if (!nameVal || !rollVal || !emailVal || !deptVal) {
+              errEl.textContent = 'Please fill in your name, roll number, college email, and department/year.';
+              errEl.classList.remove('hidden');
+              return;
+            }
+
+            if (isHack && (!teamNameVal || !techStackVal)) {
+              errEl.textContent = 'For hackathon registration, please enter your Team Name and Primary Stack/Track.';
+              errEl.classList.remove('hidden');
+              return;
+            }
+
+            if (errEl) errEl.classList.add('hidden');
+
+            const newRecord = {
+              id: 'reg-' + Date.now(),
+              eventId: evt.id,
+              eventTitle: evt.title,
+              isHackathon: isHack,
+              name: nameVal,
+              rollNo: rollVal,
+              email: emailVal,
+              deptYear: deptVal,
+              teamName: isHack ? teamNameVal : '',
+              teamSize: isHack ? teamSizeVal : '',
+              techStack: isHack ? techStackVal : '',
+              notes: notesVal,
+              registeredAt: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+            };
+
+            state.registrations.unshift(newRecord);
+            state.rsvpIds.add(evt.id);
+            evt.registeredCount = Math.min(evt.capacity, evt.registeredCount + 1);
+
+            saveJson(STORAGE_KEYS.REGISTRATIONS, state.registrations);
+            saveJson(STORAGE_KEYS.RSVPS, Array.from(state.rsvpIds));
+
+            regForm.reset();
+            closeRegisterEventModal();
+            renderEvents();
+
+            const detailModal = document.getElementById('eventDetailModal');
+            if (detailModal && !detailModal.classList.contains('hidden')) {
+              openEventDetailModal(evt.id);
+            }
+
+            showToast(`Registered ${nameVal} for ${evt.title}!`, 'success');
+          });
+        }
+
         // AI Concierge controls
         const openAiHeader = document.getElementById('openAiConciergeBtn');
         const openAiFloating = document.getElementById('floatingAiBtn');
@@ -2996,6 +3521,8 @@
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
             closeEventDetailModal();
+            closeRegisterEventModal();
+            closeRegisteredRosterModal();
             closeAuthModal();
             closeCreateEventModal();
             closeAiConcierge();
