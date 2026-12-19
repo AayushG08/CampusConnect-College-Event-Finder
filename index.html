@@ -282,10 +282,10 @@
           Smart Light &amp; Dark Mode
         </span>
         <span class="px-3 py-1 rounded-full text-xs font-medium bg-accent-500/10 text-accent-700 dark:bg-accent-400/15 dark:text-accent-300 border border-accent-500/20">
-          Instant Student RSVP
+          Auto Team Size Forms
         </span>
         <span class="px-3 py-1 rounded-full text-xs font-medium bg-amber-500/10 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300 border border-amber-500/20">
-          Club &amp; Fest Radar
+          My Submitted Details Pass
         </span>
       </div>
 
@@ -354,7 +354,6 @@
                 title="Auto: Follows device Light / Dark setting"
                 class="theme-btn flex items-center gap-1 rounded-lg px-2 sm:px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer"
               >
-                <!-- Desktop/Auto Icon -->
                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <rect x="2" y="3" width="20" height="14" rx="2" />
                   <path d="M8 21h8M12 17v4" />
@@ -368,7 +367,6 @@
                 title="Bright Light Mode"
                 class="theme-btn flex items-center gap-1 rounded-lg px-2 sm:px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer"
               >
-                <!-- Sun Icon -->
                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <circle cx="12" cy="12" r="4" />
                   <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
@@ -382,7 +380,6 @@
                 title="Dark Mode"
                 class="theme-btn flex items-center gap-1 rounded-lg px-2 sm:px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer"
               >
-                <!-- Moon Icon -->
                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
                 </svg>
@@ -464,13 +461,13 @@
             </h2>
 
             <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-              From 24-hour coding sprints and cultural nights to design bootcamps and inter-college sports—filter by club, date, or seats remaining and lock in your RSVP in one click.
+              From 24-hour coding sprints and cultural nights to design bootcamps and inter-college sports—filter by club, date, or seats remaining, pick your exact team count, and view your submitted details anytime.
             </p>
           </div>
 
-          <!-- Right Quick Stats Card -->
+          <!-- Right Quick Stats & Passes Card -->
           <div class="lg:col-span-5">
-            <div class="grid grid-cols-3 gap-3 rounded-2xl p-3.5 sm:p-4 bg-white/90 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800/90 shadow-soft-light dark:shadow-soft-dark backdrop-blur-md">
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 rounded-2xl p-3.5 sm:p-4 bg-white/90 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800/90 shadow-soft-light dark:shadow-soft-dark backdrop-blur-md">
               <div class="rounded-xl p-3 bg-slate-50 dark:bg-slate-950/70 border border-slate-200/60 dark:border-slate-800/70">
                 <p id="statTotalEvents" class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">6</p>
                 <p class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">Active Events</p>
@@ -480,14 +477,24 @@
                 <p class="text-[11px] sm:text-xs font-medium text-brand-700/80 dark:text-brand-300/80 mt-0.5">Your RSVPs</p>
               </div>
               <div
+                id="openMyDetailsCardBtn"
+                role="button"
+                tabindex="0"
+                title="View only your submitted registration & your team details"
+                class="rounded-xl p-3 bg-indigo-50/70 hover:bg-indigo-100/80 dark:bg-indigo-950/35 dark:hover:bg-indigo-950/55 border border-indigo-200/60 dark:border-indigo-800/50 transition cursor-pointer"
+              >
+                <p id="statMyPassCount" class="font-display text-xl sm:text-2xl font-bold text-indigo-700 dark:text-indigo-300">0</p>
+                <p class="text-[11px] sm:text-xs font-medium text-indigo-700/80 dark:text-indigo-300/80 mt-0.5">My Team Details →</p>
+              </div>
+              <div
                 id="openRosterCardBtn"
                 role="button"
                 tabindex="0"
-                title="View all registered participants & hackathon teams"
+                title="View public event registration counts (private team details hidden)"
                 class="rounded-xl p-3 bg-emerald-50/70 hover:bg-emerald-100/80 dark:bg-emerald-950/35 dark:hover:bg-emerald-950/55 border border-emerald-200/60 dark:border-emerald-800/50 transition cursor-pointer"
               >
                 <p id="statTotalRegistrations" class="font-display text-xl sm:text-2xl font-bold text-emerald-700 dark:text-emerald-300">0</p>
-                <p class="text-[11px] sm:text-xs font-medium text-emerald-700/80 dark:text-emerald-300/80 mt-0.5">Registered List →</p>
+                <p class="text-[11px] sm:text-xs font-medium text-emerald-700/80 dark:text-emerald-300/80 mt-0.5">Public Count →</p>
               </div>
             </div>
           </div>
@@ -581,7 +588,7 @@
               id="resultsCountBadge"
               class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
             >
-              6 found
+              6 events
             </span>
           </div>
 
@@ -659,7 +666,6 @@
     aria-labelledby="authModalTitle"
   >
     <div class="modal-anim relative w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
-      <!-- Top Decorative Bar -->
       <div class="h-2 w-full bg-gradient-to-r from-brand-600 via-indigo-500 to-accent-500"></div>
 
       <div class="p-6 sm:p-7">
@@ -687,7 +693,6 @@
           </button>
         </div>
 
-        <!-- Tabs: Sign In / Create Account -->
         <div class="mt-5 grid grid-cols-2 rounded-xl p-1 bg-slate-100 dark:bg-slate-800/80">
           <button
             id="tabLoginBtn"
@@ -705,7 +710,6 @@
           </button>
         </div>
 
-        <!-- Instant 1-Click Demo Student Login -->
         <button
           id="demoStudentLoginBtn"
           type="button"
@@ -723,9 +727,7 @@
           <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
         </div>
 
-        <!-- Auth Form -->
         <form id="authForm" class="space-y-3.5" novalidate>
-          <!-- Sign-up Extra Fields -->
           <div id="signupExtraFields" class="hidden space-y-3.5">
             <div>
               <label for="studentNameInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
@@ -823,7 +825,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 7B. REGISTRATION DETAILS MODAL (HACKATHON & EVENT SIGN-UP FORM)       -->
+  <!-- 7B. REGISTRATION DETAILS MODAL (MIN-MAX RULES + AUTO MEMBER COUNT)    -->
   <!-- ===================================================================== -->
   <div
     id="registerEventModal"
@@ -860,10 +862,45 @@
         <form id="registerEventForm" class="space-y-3.5" novalidate>
           <input type="hidden" id="regTargetEventId" />
 
+          <!-- Event-Defined Min/Max Team Rule & Automatic Member Count Selector -->
+          <div class="rounded-2xl p-3.5 bg-slate-50 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-200">Participation &amp; Member Count</span>
+              <span id="regTeamRuleBadge" class="text-[11px] font-bold text-brand-600 dark:text-brand-400"></span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button
+                id="regModeSoloBtn"
+                type="button"
+                class="rounded-xl py-2 px-3 text-xs font-bold border transition cursor-pointer"
+              >
+                Solo (1 Member)
+              </button>
+              <button
+                id="regModeTeamBtn"
+                type="button"
+                class="rounded-xl py-2 px-3 text-xs font-bold border transition cursor-pointer"
+              >
+                Team Registration
+              </button>
+            </div>
+
+            <div id="regMemberCountWrap" class="hidden pt-2 border-t border-slate-200/70 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <label for="regMemberCountSelect" class="text-xs font-bold text-slate-700 dark:text-slate-200">
+                Select Total Members (Auto-generates form):
+              </label>
+              <select
+                id="regMemberCountSelect"
+                class="rounded-xl px-3 py-2 text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white border border-brand-400/60 focus:outline-none focus:ring-2 focus:ring-brand-500/40 cursor-pointer"
+              ></select>
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label for="regFullName" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Participant Name *
+                Member #1 (Lead) Name *
               </label>
               <input
                 id="regFullName"
@@ -876,7 +913,7 @@
 
             <div>
               <label for="regRollNo" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Roll No. / Student ID *
+                Member #1 Roll No. / Student ID *
               </label>
               <input
                 id="regRollNo"
@@ -891,7 +928,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label for="regEmail" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                College Email *
+                Member #1 College Email *
               </label>
               <input
                 id="regEmail"
@@ -904,7 +941,7 @@
 
             <div>
               <label for="regDeptYear" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Department &amp; Year *
+                Member #1 Department &amp; Year *
               </label>
               <input
                 id="regDeptYear"
@@ -916,11 +953,14 @@
             </div>
           </div>
 
-          <!-- Hackathon / Technical Extra Fields -->
+          <!-- Team & Auto-Generated Remaining Member Inputs -->
           <div id="regHackathonExtra" class="hidden rounded-2xl p-3.5 bg-indigo-500/8 dark:bg-indigo-950/40 border border-indigo-500/25 space-y-3">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
-              Hackathon Team &amp; Tech Details
-            </p>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+                Team &amp; Member Details
+              </p>
+              <span id="regAutoMembersSummary" class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-300"></span>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="regTeamName" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
@@ -934,31 +974,18 @@
                 />
               </div>
               <div>
-                <label for="regTeamSize" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Team Size
+                <label for="regTechStack" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Primary Stack / Track / Idea *
                 </label>
-                <select
-                  id="regTeamSize"
+                <input
+                  id="regTechStack"
+                  type="text"
+                  placeholder="e.g. React, Python, Gemini AI"
                   class="w-full rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-950 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
-                >
-                  <option value="Solo (1)">Solo (1)</option>
-                  <option value="Duo (2)">Duo (2)</option>
-                  <option value="Squad (3)">Squad (3)</option>
-                  <option value="Full Team (4)">Full Team (4)</option>
-                </select>
+                />
               </div>
             </div>
-            <div>
-              <label for="regTechStack" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Primary Stack / Track *
-              </label>
-              <input
-                id="regTechStack"
-                type="text"
-                placeholder="e.g. React, Python, Gemini API, IoT"
-                class="w-full rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-950 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
-              />
-            </div>
+            <div id="regAutoMembersContainer" class="space-y-2.5"></div>
           </div>
 
           <div>
@@ -996,6 +1023,47 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- 7B-2. MY SUBMITTED DETAILS MODAL                                      -->
+  <!-- ===================================================================== -->
+  <div
+    id="myDetailsModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="myDetailsModalTitle"
+  >
+    <div class="modal-anim relative w-full max-w-2xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+      <div class="h-2 w-full bg-gradient-to-r from-brand-600 via-indigo-500 to-emerald-500"></div>
+      <div class="p-6 sm:p-7">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-indigo-500/12 text-indigo-700 dark:text-indigo-300">
+              My Submitted Registrations
+            </span>
+            <h3 id="myDetailsModalTitle" class="mt-1.5 font-display text-2xl font-bold text-slate-900 dark:text-white">
+              My Submitted Details
+            </h3>
+            <p class="mt-0.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Only you can see your own registration and your team members' details here. Other teams' details stay private.
+            </p>
+          </div>
+          <button
+            id="closeMyDetailsModalBtn"
+            type="button"
+            class="rounded-xl p-2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+            aria-label="Close my submitted details modal"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="myDetailsBody" class="max-h-[62vh] overflow-y-auto space-y-3 pr-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- 7C. REGISTERED PARTICIPANTS ROSTER MODAL                              -->
   <!-- ===================================================================== -->
   <div
@@ -1017,7 +1085,7 @@
               Registered Participants &amp; Teams
             </h3>
             <p class="mt-0.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              View everyone registered across campus events and hackathons.
+              Public event registration summary. Individual team member details remain private to each team.
             </p>
           </div>
           <button
@@ -1032,7 +1100,6 @@
           </button>
         </div>
 
-        <!-- Event Selector Filter inside Roster Modal -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-200/80 dark:border-slate-800">
           <div class="flex-1">
             <label for="rosterEventFilterSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
@@ -1050,7 +1117,6 @@
           </div>
         </div>
 
-        <!-- Roster Entries Container -->
         <div id="rosterEntriesContainer" class="max-h-[58vh] overflow-y-auto space-y-3 pr-1"></div>
       </div>
     </div>
@@ -1201,6 +1267,39 @@
             </div>
           </div>
 
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="newEventMinMembers" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                Min Members Rule *
+              </label>
+              <select
+                id="newEventMinMembers"
+                class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+              >
+                <option value="1" selected>1 (Solo Allowed)</option>
+                <option value="2">2 Members</option>
+                <option value="3">3 Members</option>
+                <option value="4">4 Members</option>
+              </select>
+            </div>
+            <div>
+              <label for="newEventMaxMembers" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                Max Members Rule *
+              </label>
+              <select
+                id="newEventMaxMembers"
+                class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+              >
+                <option value="1">1 (Solo Only)</option>
+                <option value="2">Up to 2 Members</option>
+                <option value="3">Up to 3 Members</option>
+                <option value="4" selected>Up to 4 Members</option>
+                <option value="5">Up to 5 Members</option>
+                <option value="6">Up to 6 Members</option>
+              </select>
+            </div>
+          </div>
+
           <div>
             <div class="flex items-center justify-between gap-2 mb-1">
               <label for="newEventDesc" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -1262,7 +1361,6 @@
       id="aiConciergePanel"
       class="modal-anim relative w-full max-w-md h-full flex flex-col bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl"
     >
-      <!-- Header -->
       <div class="px-5 py-4 border-b border-slate-200/80 dark:border-slate-800/80 bg-gradient-to-r from-indigo-600/10 via-brand-600/10 to-teal-500/10 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
           <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-tr from-indigo-600 via-brand-600 to-teal-500 text-white shadow-md shadow-brand-500/25">
@@ -1292,7 +1390,6 @@
         </button>
       </div>
 
-      <!-- Starter Prompt Chips -->
       <div class="px-5 py-3 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-950/40">
         <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Quick Prompts</p>
         <div id="aiStarterChips" class="flex flex-wrap gap-1.5">
@@ -1320,10 +1417,8 @@
         </div>
       </div>
 
-      <!-- Messages Stream -->
       <div id="aiMessagesList" class="flex-1 overflow-y-auto px-5 py-4 space-y-4"></div>
 
-      <!-- Composer -->
       <form id="aiConciergeForm" class="p-4 border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900">
         <div class="flex items-center gap-2">
           <input
@@ -1373,11 +1468,8 @@
     (function () {
       'use strict';
 
-      // ---------------------------------------------------------------------
-      // STORAGE KEYS & INITIAL DATA
-      // ---------------------------------------------------------------------
       const STORAGE_KEYS = {
-        THEME_MODE: 'campusconnect_theme_mode_v1', // 'auto' | 'light' | 'dark'
+        THEME_MODE: 'campusconnect_theme_mode_v1',
         USER: 'campusconnect_user_v1',
         SAVED: 'campusconnect_saved_events_v1',
         RSVPS: 'campusconnect_rsvp_events_v1',
@@ -1406,6 +1498,9 @@
           isThisWeek: true,
           capacity: 200,
           registeredCount: 178,
+          minMembers: 2,
+          maxMembers: 4,
+          allowSolo: false,
           gradient: 'from-indigo-600 via-brand-600 to-cyan-500',
           badgeColor: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300',
           tags: ['AI Agents', 'Open Innovation', '₹1.5L Prize Pool', 'Mentorship'],
@@ -1430,6 +1525,9 @@
           isThisWeek: true,
           capacity: 600,
           registeredCount: 485,
+          minMembers: 1,
+          maxMembers: 6,
+          allowSolo: true,
           gradient: 'from-rose-500 via-fuchsia-600 to-amber-500',
           badgeColor: 'bg-rose-500/15 text-rose-700 dark:text-rose-300',
           tags: ['Live Band', 'Classical Fusion', 'Street Dance', 'Food Stalls'],
@@ -1454,6 +1552,9 @@
           isThisWeek: true,
           capacity: 80,
           registeredCount: 69,
+          minMembers: 1,
+          maxMembers: 2,
+          allowSolo: true,
           gradient: 'from-teal-500 via-emerald-600 to-brand-600',
           badgeColor: 'bg-teal-500/15 text-teal-700 dark:text-teal-300',
           tags: ['Figma', 'Prompt Craft', 'Portfolio Review', 'Hands-On'],
@@ -1477,6 +1578,9 @@
           isThisWeek: false,
           capacity: 160,
           registeredCount: 124,
+          minMembers: 3,
+          maxMembers: 5,
+          allowSolo: false,
           gradient: 'from-orange-500 via-amber-500 to-red-600',
           badgeColor: 'bg-orange-500/15 text-orange-700 dark:text-orange-300',
           tags: ['3v3 Tournament', 'Men & Women', 'Live DJ', 'Trophies'],
@@ -1501,6 +1605,9 @@
           isThisWeek: false,
           capacity: 90,
           registeredCount: 58,
+          minMembers: 2,
+          maxMembers: 4,
+          allowSolo: false,
           gradient: 'from-cyan-600 via-sky-600 to-indigo-700',
           badgeColor: 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300',
           tags: ['ROS2', 'PID Tuning', 'Obstacle Track', 'Hardware'],
@@ -1524,6 +1631,9 @@
           isThisWeek: false,
           capacity: 250,
           registeredCount: 162,
+          minMembers: 1,
+          maxMembers: 1,
+          allowSolo: true,
           gradient: 'from-violet-600 via-purple-600 to-brand-600',
           badgeColor: 'bg-violet-500/15 text-violet-700 dark:text-violet-300',
           tags: ['Pitch Deck', 'Angel Panel', 'Student Startups', 'Networking'],
@@ -1538,11 +1648,8 @@
         },
       ];
 
-      // ---------------------------------------------------------------------
-      // APPLICATION STATE
-      // ---------------------------------------------------------------------
       const state = {
-        themeMode: loadThemeMode(), // 'auto' | 'light' | 'dark'
+        themeMode: loadThemeMode(),
         systemDark: window.matchMedia('(prefers-color-scheme: dark)').matches,
         selectedCategory: 'All Events',
         statusFilter: 'all',
@@ -1556,14 +1663,22 @@
             id: 'reg-seed-1',
             eventId: 'evt-codesprint-24',
             eventTitle: 'CodeSprint 24h National Hackathon',
+            isCurrentUser: false,
             isHackathon: true,
+            isTeam: true,
+            memberCount: 3,
             name: 'Riya Kapoor',
             rollNo: '23CSE042',
             email: 'riya.kapoor@campus.edu.in',
             deptYear: 'CSE • 3rd Year',
             teamName: 'ByteCrafters',
-            teamSize: 'Squad (3)',
+            teamSize: '3 Members Team',
             techStack: 'Next.js, FastAPI, Gemini AI',
+            members: [
+              { memberNumber: 1, isLead: true, name: 'Riya Kapoor', role: 'Team Lead', contact: '23CSE042 • riya.kapoor@campus.edu.in' },
+              { memberNumber: 2, isLead: false, name: 'Devansh Rao', role: 'Backend / AI', contact: '23CSE055' },
+              { memberNumber: 3, isLead: false, name: 'Meera Nair', role: 'UI / Frontend', contact: '23CSE071' },
+            ],
             notes: 'Need power extension near Lab 1',
             registeredAt: 'Dec 18, 2026',
           },
@@ -1571,24 +1686,28 @@
             id: 'reg-seed-2',
             eventId: 'evt-rhythm-raga',
             eventTitle: 'Rhythm & Raga — Monsoon Cultural Night',
+            isCurrentUser: false,
             isHackathon: false,
+            isTeam: false,
+            memberCount: 1,
             name: 'Kabir Mehta',
             rollNo: '24ECE019',
             email: 'kabir.mehta@campus.edu.in',
             deptYear: 'ECE • 2nd Year',
             teamName: '',
-            teamSize: '',
+            teamSize: 'Solo (1 Member)',
             techStack: '',
+            members: [],
             notes: 'Attending with music club friends',
             registeredAt: 'Dec 18, 2026',
           },
         ]),
         customEvents: loadJson(STORAGE_KEYS.CUSTOM_EVENTS, []),
-        authTab: 'login', // 'login' | 'signup'
+        authTab: 'login',
         aiHistory: [
           {
             role: 'assistant',
-            text: "Hey! I'm **CampusConnect AI**. Ask me in English or Hinglish about upcoming fests, hackathons, workshops, filling spots, or your RSVPs—and I can filter categories or open event details for you!",
+            text: "Hey! I'm **CampusConnect AI**. Ask me in English or Hinglish about upcoming fests, hackathons, workshops, team rules, filling spots, or your RSVPs—and I can filter categories or open event details for you!",
             actions: [
               { type: 'filter_category', category: 'Hackathons & Tech', label: 'Filter: Hackathons & Tech' },
               { type: 'filter_category', category: 'Cultural & Music', label: 'Filter: Cultural & Music' },
@@ -1599,7 +1718,7 @@
       };
 
       const GEMINI_MODEL = 'gemini-3-flash-preview';
-      const GEMINI_API_KEY = ''; // Injected automatically at runtime when empty
+      const GEMINI_API_KEY = '';
 
       function loadJson(key, fallback) {
         try {
@@ -1634,7 +1753,7 @@
       }
 
       // ---------------------------------------------------------------------
-      // SMART THEME ENGINE (AUTO DEVICE DETECTION + MANUAL TOGGLE)
+      // SMART THEME ENGINE
       // ---------------------------------------------------------------------
       const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)');
 
@@ -1654,7 +1773,6 @@
           rootEl.classList.remove('dark');
         }
 
-        // Update theme buttons active state
         document.querySelectorAll('.theme-btn').forEach((btn) => {
           const mode = btn.getAttribute('data-theme-mode');
           const active = mode === state.themeMode;
@@ -1665,7 +1783,6 @@
           }`;
         });
 
-        // Update status pills & intro badge
         const modeLabelMap = {
           auto: `Auto (${state.systemDark ? 'Dark' : 'Light'})`,
           light: 'Bright Light',
@@ -1692,10 +1809,7 @@
         }
 
         if (showToastNotice) {
-          showToast(
-            `Switched to ${modeLabelMap[state.themeMode]}`,
-            isDark ? 'dark' : 'light'
-          );
+          showToast(`Switched to ${modeLabelMap[state.themeMode]}`, isDark ? 'dark' : 'light');
         }
       }
 
@@ -1709,7 +1823,6 @@
         applyTheme(notify);
       }
 
-      // Listen for live system/device theme changes
       mediaQueryDark.addEventListener('change', (e) => {
         state.systemDark = e.matches;
         if (state.themeMode === 'auto') {
@@ -1741,13 +1854,12 @@
         const overlay = document.getElementById('introOverlay');
         if (!overlay) return;
 
-        // Reset animations cleanly
         const animTargets = overlay.querySelectorAll(
           '.intro-logo-anim, .intro-title-anim, .intro-sub-anim, .intro-pills-anim, .intro-bar-anim'
         );
         animTargets.forEach((el) => {
           el.style.animation = 'none';
-          void el.offsetHeight; // reflow
+          void el.offsetHeight;
           el.style.animation = '';
         });
 
@@ -1772,12 +1884,9 @@
         const all = getAllEvents();
 
         let filtered = all.filter((evt) => {
-          // Category filter
           if (state.selectedCategory !== 'All Events' && evt.category !== state.selectedCategory) {
             return false;
           }
-
-          // Status filter
           if (state.statusFilter === 'this_week' && !evt.isThisWeek) {
             return false;
           }
@@ -1787,8 +1896,6 @@
           if (state.statusFilter === 'rsvped' && !state.rsvpIds.has(evt.id)) {
             return false;
           }
-
-          // Search query
           if (q) {
             const haystack = [
               evt.title,
@@ -1803,11 +1910,9 @@
               .toLowerCase();
             if (!haystack.includes(q)) return false;
           }
-
           return true;
         });
 
-        // Sorting
         if (state.sortBy === 'spots_asc') {
           filtered.sort((a, b) => (a.capacity - a.registeredCount) - (b.capacity - b.registeredCount));
         } else if (state.sortBy === 'date_asc') {
@@ -1917,10 +2022,15 @@
       function renderStats() {
         const totalEl = document.getElementById('statTotalEvents');
         const rsvpEl = document.getElementById('statRsvpCount');
+        const passEl = document.getElementById('statMyPassCount');
         const regListEl = document.getElementById('statTotalRegistrations');
+
+        // Strictly count only the current user's own submissions
+        const mySubmittedCount = state.registrations.filter((r) => Boolean(r.isCurrentUser)).length;
 
         if (totalEl) totalEl.textContent = String(getAllEvents().length);
         if (rsvpEl) rsvpEl.textContent = String(state.rsvpIds.size);
+        if (passEl) passEl.textContent = String(mySubmittedCount);
         if (regListEl) regListEl.textContent = String(state.registrations.length);
       }
 
@@ -2000,9 +2110,7 @@
             return `
               <article class="theme-surface group flex flex-col justify-between rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800/90 hover:border-brand-400/60 dark:hover:border-brand-500/50 shadow-soft-light dark:shadow-soft-dark hover:-translate-y-1">
                 <div>
-                  <!-- Card Cover Header -->
                   <div class="relative h-36 sm:h-40 bg-gradient-to-br ${evt.gradient} p-4 sm:p-5 flex flex-col justify-between text-white overflow-hidden">
-                    <!-- Decorative geometric circle -->
                     <div class="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/15 blur-xl group-hover:scale-125 transition-transform duration-500"></div>
 
                     <div class="relative z-10 flex items-center justify-between gap-2">
@@ -2032,7 +2140,6 @@
                     </div>
                   </div>
 
-                  <!-- Card Body -->
                   <div class="p-5">
                     <h4
                       data-detail-id="${escapeHtml(evt.id)}"
@@ -2045,7 +2152,6 @@
                       ${escapeHtml(evt.description)}
                     </p>
 
-                    <!-- Meta Info -->
                     <div class="mt-4 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
                       <div class="flex items-center gap-2">
                         <svg class="w-4 h-4 text-brand-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -2061,9 +2167,12 @@
                         </svg>
                         <span class="truncate">${escapeHtml(evt.venue)}</span>
                       </div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs">👥</span>
+                        <span class="font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(formatEventTeamRule(evt))}</span>
+                      </div>
                     </div>
 
-                    <!-- Tags -->
                     <div class="mt-3.5 flex flex-wrap gap-1.5">
                       ${(evt.tags || [])
                         .slice(0, 3)
@@ -2074,7 +2183,6 @@
                         .join('')}
                     </div>
 
-                    <!-- Capacity Bar -->
                     <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800/80">
                       <div class="flex items-center justify-between text-xs mb-1.5">
                         <span class="font-medium text-slate-500 dark:text-slate-400">
@@ -2094,8 +2202,7 @@
                   </div>
                 </div>
 
-                <!-- Card Footer Actions -->
-                <div class="px-5 pb-5 flex items-center gap-2">
+                <div class="px-5 pb-5 flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     data-detail-id="${escapeHtml(evt.id)}"
@@ -2110,20 +2217,37 @@
                     title="Smart Match & Prep Tip with AI"
                     class="smart-match-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-semibold bg-indigo-500/12 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25 transition cursor-pointer"
                   >
-                    ✨ AI Match
+                    ✨ Match
                   </button>
 
-                  <button
-                    type="button"
-                    data-rsvp-id="${escapeHtml(evt.id)}"
-                    class="rsvp-btn flex-1 rounded-xl py-2.5 px-3 text-xs sm:text-sm font-semibold transition cursor-pointer ${
-                      isRsvped
-                        ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
-                        : 'bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-brand-500/20'
-                    }"
-                  >
-                    ${isRsvped ? 'Going ✓ (Cancel)' : 'Register'}
-                  </button>
+                  ${
+                    isRsvped
+                      ? `
+                    <button
+                      type="button"
+                      data-my-detail-id="${escapeHtml(evt.id)}"
+                      class="my-detail-btn flex-1 rounded-xl py-2.5 px-3 text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer"
+                    >
+                      My Details
+                    </button>
+                    <button
+                      type="button"
+                      data-rsvp-id="${escapeHtml(evt.id)}"
+                      class="rsvp-btn rounded-xl py-2.5 px-2.5 text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-400 text-slate-600 dark:text-slate-300 transition cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                  `
+                      : `
+                    <button
+                      type="button"
+                      data-rsvp-id="${escapeHtml(evt.id)}"
+                      class="rsvp-btn flex-1 rounded-xl py-2.5 px-3 text-xs sm:text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-brand-500/20 transition cursor-pointer"
+                    >
+                      Register
+                    </button>
+                  `
+                  }
                 </div>
               </article>
             `;
@@ -2155,6 +2279,13 @@
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
             toggleRsvpEvent(btn.getAttribute('data-rsvp-id'));
+          });
+        });
+
+        grid.querySelectorAll('.my-detail-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openMyDetailsModal(btn.getAttribute('data-my-detail-id'));
           });
         });
       }
@@ -2206,9 +2337,147 @@
         }
       }
 
+      // ---------------------------------------------------------------------
+      // MIN-MAX TEAM RULES, AUTO MEMBER COUNT GENERATOR & MY DETAILS VIEWER
+      // ---------------------------------------------------------------------
       function isHackathonEvent(evt) {
         const combined = `${evt.title || ''} ${evt.category || ''} ${(evt.tags || []).join(' ')}`.toLowerCase();
         return combined.includes('hackathon') || combined.includes('codesprint') || combined.includes('sprint');
+      }
+
+      function getEventTeamRules(evt) {
+        const minMembers = Math.max(1, parseInt(evt?.minMembers, 10) || 1);
+        const maxMembers = Math.max(minMembers, parseInt(evt?.maxMembers, 10) || minMembers);
+        const allowSolo = typeof evt?.allowSolo === 'boolean' ? evt.allowSolo : minMembers === 1;
+        return { minMembers, maxMembers, allowSolo };
+      }
+
+      function formatEventTeamRule(evt) {
+        const rules = getEventTeamRules(evt);
+        if (rules.maxMembers <= 1) return 'Solo Only (1 member)';
+        if (rules.allowSolo) return `Solo or Team (1–${rules.maxMembers} members)`;
+        if (rules.minMembers === rules.maxMembers) return `Team of ${rules.minMembers} members`;
+        return `Team of ${rules.minMembers}–${rules.maxMembers} members`;
+      }
+
+      let activeRegRules = { minMembers: 1, maxMembers: 4, allowSolo: true };
+      let activeRegTeamMode = false;
+
+      function renderAutoMemberInputs(totalMembers) {
+        const count = Math.max(1, parseInt(totalMembers, 10) || 1);
+        const container = document.getElementById('regAutoMembersContainer');
+        const summaryEl = document.getElementById('regAutoMembersSummary');
+        if (!container) return;
+
+        const prevValues = Array.from(container.querySelectorAll('.auto-member-card')).map((card) => ({
+          name: card.querySelector('.am-name')?.value || '',
+          role: card.querySelector('.am-role')?.value || '',
+          contact: card.querySelector('.am-contact')?.value || '',
+        }));
+
+        container.innerHTML = '';
+        const extraCount = Math.max(0, count - 1);
+        if (summaryEl) {
+          summaryEl.textContent = `${count} member${count > 1 ? 's' : ''} selected (${extraCount} additional member${extraCount === 1 ? '' : 's'} below)`;
+        }
+
+        for (let i = 2; i <= count; i += 1) {
+          const prev = prevValues[i - 2] || {};
+          const card = document.createElement('div');
+          card.className =
+            'auto-member-card rounded-xl p-3 bg-white/95 dark:bg-slate-950/95 border border-slate-200 dark:border-slate-800 space-y-2';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-indigo-700 dark:text-indigo-300">Member #${i} Details *</span>
+              <span class="text-[10px] font-semibold text-slate-400">Auto-generated for ${count} members</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input
+                type="text"
+                class="am-name rounded-lg px-2.5 py-2 text-xs bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800"
+                placeholder="Member #${i} Name *"
+                value="${escapeHtml(prev.name || '')}"
+              />
+              <input
+                type="text"
+                class="am-role rounded-lg px-2.5 py-2 text-xs bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800"
+                placeholder="Role / Skill"
+                value="${escapeHtml(prev.role || '')}"
+              />
+              <input
+                type="text"
+                class="am-contact rounded-lg px-2.5 py-2 text-xs bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800"
+                placeholder="Roll No / Email *"
+                value="${escapeHtml(prev.contact || '')}"
+              />
+            </div>
+          `;
+          container.appendChild(card);
+        }
+      }
+
+      function populateRegMemberCountSelect(rules) {
+        const selectEl = document.getElementById('regMemberCountSelect');
+        if (!selectEl) return;
+
+        const minVal = Math.max(2, rules.minMembers);
+        const maxVal = Math.max(minVal, rules.maxMembers);
+        const opts = [];
+        for (let n = minVal; n <= maxVal; n += 1) {
+          opts.push(`<option value="${n}">${n} Members${n === 2 ? ' (Duo)' : n === 3 ? ' (Trio)' : n === 4 ? ' (Squad)' : ''}</option>`);
+        }
+        selectEl.innerHTML = opts.join('');
+        selectEl.value = String(minVal);
+        renderAutoMemberInputs(minVal);
+      }
+
+      function setRegTeamMode(isTeam) {
+        if (!isTeam && !activeRegRules.allowSolo && activeRegRules.maxMembers > 1) {
+          isTeam = true;
+        }
+        if (activeRegRules.maxMembers <= 1) {
+          isTeam = false;
+        }
+        activeRegTeamMode = Boolean(isTeam);
+
+        const soloBtn = document.getElementById('regModeSoloBtn');
+        const teamBtn = document.getElementById('regModeTeamBtn');
+        const countWrap = document.getElementById('regMemberCountWrap');
+        const teamBox = document.getElementById('regHackathonExtra');
+
+        if (soloBtn) {
+          const canSolo = activeRegRules.allowSolo || activeRegRules.maxMembers <= 1;
+          soloBtn.disabled = !canSolo;
+          soloBtn.className = `rounded-xl py-2 px-3 text-xs font-bold border transition ${
+            !canSolo
+              ? 'opacity-45 cursor-not-allowed bg-slate-100 dark:bg-slate-900 text-slate-400 border-slate-200 dark:border-slate-800'
+              : !activeRegTeamMode
+              ? 'cursor-pointer bg-white dark:bg-slate-900 text-slate-900 dark:text-white border-brand-500 shadow-xs'
+              : 'cursor-pointer bg-slate-100 dark:bg-slate-900/50 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800'
+          }`;
+        }
+
+        if (teamBtn) {
+          const canTeam = activeRegRules.maxMembers >= 2;
+          teamBtn.disabled = !canTeam;
+          teamBtn.className = `rounded-xl py-2 px-3 text-xs font-bold border transition ${
+            !canTeam
+              ? 'opacity-45 cursor-not-allowed bg-slate-100 dark:bg-slate-900 text-slate-400 border-slate-200 dark:border-slate-800'
+              : activeRegTeamMode
+              ? 'cursor-pointer bg-indigo-600 text-white border-indigo-600 shadow-xs'
+              : 'cursor-pointer bg-slate-100 dark:bg-slate-900/50 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800'
+          }`;
+        }
+
+        if (countWrap) countWrap.classList.toggle('hidden', !activeRegTeamMode);
+        if (teamBox) teamBox.classList.toggle('hidden', !activeRegTeamMode);
+
+        if (activeRegTeamMode) {
+          populateRegMemberCountSelect(activeRegRules);
+        } else {
+          const autoContainer = document.getElementById('regAutoMembersContainer');
+          if (autoContainer) autoContainer.innerHTML = '';
+        }
       }
 
       function openRegisterEventModal(eventId) {
@@ -2216,24 +2485,22 @@
         const modal = document.getElementById('registerEventModal');
         if (!evt || !modal) return;
 
+        activeRegRules = getEventTeamRules(evt);
         const isHack = isHackathonEvent(evt);
         document.getElementById('regTargetEventId').value = evt.id;
         document.getElementById('regEventBadge').textContent = isHack
-          ? 'Hackathon & Team Registration'
-          : `${evt.category} Registration`;
+          ? `Hackathon • ${formatEventTeamRule(evt)}`
+          : `${evt.category} • ${formatEventTeamRule(evt)}`;
         document.getElementById('regModalTitle').textContent = `Register: ${evt.title}`;
         document.getElementById('regModalSubtitle').textContent =
           `${evt.dateLabel} • ${evt.venue} (${Math.max(0, evt.capacity - evt.registeredCount)} spots left)`;
 
-        const hackSection = document.getElementById('regHackathonExtra');
-        if (hackSection) {
-          hackSection.classList.toggle('hidden', !isHack);
-        }
+        const ruleBadge = document.getElementById('regTeamRuleBadge');
+        if (ruleBadge) ruleBadge.textContent = formatEventTeamRule(evt);
 
         const errEl = document.getElementById('regErrorMsg');
         if (errEl) errEl.classList.add('hidden');
 
-        // Pre-fill from logged-in student profile if available
         if (state.user) {
           const nameInp = document.getElementById('regFullName');
           const emailInp = document.getElementById('regEmail');
@@ -2243,12 +2510,97 @@
           if (deptInp && !deptInp.value) deptInp.value = state.user.dept || '';
         }
 
+        setRegTeamMode(!activeRegRules.allowSolo && activeRegRules.maxMembers > 1);
+
         modal.classList.remove('hidden');
         modal.classList.add('flex');
       }
 
       function closeRegisterEventModal() {
         const modal = document.getElementById('registerEventModal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function openMyDetailsModal(highlightEventId = null) {
+        const modal = document.getElementById('myDetailsModal');
+        const body = document.getElementById('myDetailsBody');
+        if (!modal || !body) return;
+
+        // Strictly filter to ONLY registrations created by the current user (never other teams' records)
+        const mine = state.registrations.filter((r) => Boolean(r.isCurrentUser));
+
+        if (mine.length === 0) {
+          body.innerHTML = `
+            <div class="rounded-2xl p-8 text-center bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800">
+              <p class="text-sm font-bold text-slate-800 dark:text-slate-200">No personal registration or team details submitted yet</p>
+              <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Click "Register" on any event to fill in your and your team's details—only you will see them here.</p>
+            </div>
+          `;
+        } else {
+          body.innerHTML = mine
+            .map((reg) => {
+              const highlighted = highlightEventId && reg.eventId === highlightEventId;
+              const membersListHtml =
+                reg.isTeam && Array.isArray(reg.members) && reg.members.length > 0
+                  ? `
+                  <div class="mt-2.5 pt-2.5 border-t border-slate-200/80 dark:border-slate-800 space-y-1 text-xs">
+                    <p class="font-bold text-indigo-700 dark:text-indigo-300">Submitted Members (${reg.memberCount || reg.members.length}):</p>
+                    ${reg.members
+                      .map(
+                        (m) =>
+                          `<div class="text-slate-700 dark:text-slate-300">• <strong>Member #${escapeHtml(m.memberNumber)}</strong>${
+                            m.isLead ? ' (Lead)' : ''
+                          }: ${escapeHtml(m.name)} ${m.role ? `[${escapeHtml(m.role)}]` : ''} — ${escapeHtml(m.contact)}</div>`
+                      )
+                      .join('')}
+                  </div>
+                `
+                  : `
+                  <div class="mt-2.5 pt-2.5 border-t border-slate-200/80 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300">
+                    <strong>Participant:</strong> ${escapeHtml(reg.name)} (${escapeHtml(reg.rollNo)}) • ${escapeHtml(reg.email)} • ${escapeHtml(reg.deptYear)}
+                  </div>
+                `;
+
+              return `
+                <div class="rounded-2xl p-4 border ${
+                  highlighted
+                    ? 'border-brand-500 bg-brand-50/40 dark:bg-brand-950/30'
+                    : 'border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/75'
+                }">
+                  <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <span class="inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                        Confirmed Registration
+                      </span>
+                      <h4 class="mt-1 font-display text-base font-bold text-slate-900 dark:text-white">${escapeHtml(reg.eventTitle)}</h4>
+                    </div>
+                    <span class="rounded-xl px-3 py-1 text-xs font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">
+                      ${escapeHtml(reg.teamSize || (reg.isTeam ? `${reg.memberCount || 2} Members` : 'Solo (1 Member)'))}
+                    </span>
+                  </div>
+                  ${
+                    reg.isTeam && reg.teamName
+                      ? `<p class="mt-2 text-xs font-bold text-slate-800 dark:text-slate-200">Team Name: <span class="text-brand-600 dark:text-brand-400">${escapeHtml(reg.teamName)}</span>${
+                          reg.techStack ? ` • Stack/Track: ${escapeHtml(reg.techStack)}` : ''
+                        }</p>`
+                      : ''
+                  }
+                  ${membersListHtml}
+                  ${reg.notes ? `<p class="mt-2 text-xs text-slate-500 dark:text-slate-400 italic">Note: ${escapeHtml(reg.notes)}</p>` : ''}
+                </div>
+              `;
+            })
+            .join('');
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeMyDetailsModal() {
+        const modal = document.getElementById('myDetailsModal');
         if (!modal) return;
         modal.classList.add('hidden');
         modal.classList.remove('flex');
@@ -2298,56 +2650,65 @@
             : state.registrations.filter((r) => r.eventId === filterVal);
 
         if (badgeEl) {
-          badgeEl.textContent = `${rows.length} ${rows.length === 1 ? 'registration' : 'registrations'}`;
+          badgeEl.textContent = `${rows.length} ${rows.length === 1 ? 'entry' : 'entries'} (private details hidden)`;
         }
 
         if (rows.length === 0) {
           container.innerHTML = `
             <div class="rounded-2xl p-8 text-center bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800">
               <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">No registrations recorded yet for this selection.</p>
-              <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Click "Register" on any event card to submit participant or hackathon team details.</p>
+              <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Click "Register" on any event card to submit your registration.</p>
             </div>
           `;
           return;
         }
 
+        // Public roster shows only non-sensitive entry type, event, and date; other teams' names/contacts/stacks/notes are NOT exposed
         container.innerHTML = rows
-          .map(
-            (reg) => `
-            <div class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-950/75 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-              <div class="space-y-1.5">
+          .map((reg, idx) => {
+            const isMine = Boolean(reg.isCurrentUser);
+            return `
+            <div class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-950/75 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white">${escapeHtml(reg.name)}</span>
-                  <span class="rounded-md px-2 py-0.5 text-[11px] font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${escapeHtml(reg.rollNo)}</span>
-                  <span class="rounded-md px-2 py-0.5 text-[11px] font-semibold bg-brand-500/12 text-brand-700 dark:text-brand-300">${escapeHtml(reg.deptYear)}</span>
+                  <span class="font-display text-sm font-bold text-slate-900 dark:text-white">Entry #${idx + 1}</span>
+                  <span class="rounded-md px-2 py-0.5 text-[11px] font-bold ${
+                    reg.isTeam
+                      ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
+                      : 'bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                  }">${escapeHtml(reg.teamSize || (reg.isTeam ? `${reg.memberCount || 2} Members Team` : 'Solo Entry'))}</span>
                   ${
-                    reg.isHackathon && reg.teamName
-                      ? `<span class="rounded-md px-2 py-0.5 text-[11px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">Team: ${escapeHtml(reg.teamName)} (${escapeHtml(reg.teamSize || 'Team')})</span>`
-                      : ''
+                    isMine
+                      ? '<span class="rounded-md px-2 py-0.5 text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Your Entry</span>'
+                      : '<span class="rounded-md px-2 py-0.5 text-[11px] font-medium bg-slate-200/60 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400">Other Team Details Private</span>'
                   }
                 </div>
-                <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                <p class="text-xs font-semibold text-slate-700 dark:text-slate-300">
                   Event: ${escapeHtml(reg.eventTitle)}
                 </p>
-                <p class="text-xs text-slate-500 dark:text-slate-400">
-                  ${escapeHtml(reg.email)}${reg.techStack ? ` • Stack: <strong class="text-slate-700 dark:text-slate-200">${escapeHtml(reg.techStack)}</strong>` : ''}
-                </p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
                 ${
-                  reg.notes
-                    ? `<p class="text-xs text-slate-600 dark:text-slate-300 italic">Note: "${escapeHtml(reg.notes)}"</p>`
+                  isMine
+                    ? `<button type="button" data-open-mine-event="${escapeHtml(reg.eventId)}" class="open-mine-roster-btn rounded-xl px-3 py-1.5 text-xs font-bold bg-brand-600 hover:bg-brand-700 text-white transition cursor-pointer">View My Team Details</button>`
                     : ''
                 }
+                <span class="text-[11px] font-medium text-slate-400">${escapeHtml(reg.registeredAt || '')}</span>
               </div>
-              <span class="text-[11px] font-medium text-slate-400 shrink-0">${escapeHtml(reg.registeredAt || '')}</span>
             </div>
-          `
-          )
+          `;
+          })
           .join('');
+
+        container.querySelectorAll('.open-mine-roster-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const evtId = btn.getAttribute('data-open-mine-event');
+            closeRegisteredRosterModal();
+            openMyDetailsModal(evtId);
+          });
+        });
       }
 
-      // ---------------------------------------------------------------------
-      // EVENT DETAILS MODAL
-      // ---------------------------------------------------------------------
       function openEventDetailModal(eventId) {
         const evt = getAllEvents().find((item) => item.id === eventId);
         const modal = document.getElementById('eventDetailModal');
@@ -2357,13 +2718,14 @@
         const isSaved = state.savedIds.has(evt.id);
         const isRsvped = state.rsvpIds.has(evt.id);
         const spotsLeft = Math.max(0, evt.capacity - evt.registeredCount);
+        const myRegCount = state.registrations.filter((r) => r.isCurrentUser && r.eventId === evt.id).length;
 
         content.innerHTML = `
           <div class="relative bg-gradient-to-br ${evt.gradient} p-6 sm:p-7 text-white">
             <div class="flex items-start justify-between gap-4">
               <div>
                 <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-bold bg-black/25 backdrop-blur-md border border-white/20">
-                  ${escapeHtml(evt.category)}
+                  ${escapeHtml(evt.category)} • ${escapeHtml(formatEventTeamRule(evt))}
                 </span>
                 <h3 id="detailTitle" class="mt-3 font-display text-2xl sm:text-3xl font-bold leading-tight">
                   ${escapeHtml(evt.title)}
@@ -2394,8 +2756,9 @@
                 <p class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(evt.timeLabel)}</p>
               </div>
               <div class="rounded-2xl p-3.5 bg-slate-50 dark:bg-slate-950/80 border border-slate-200/70 dark:border-slate-800">
-                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Location</p>
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Location &amp; Team Rule</p>
                 <p class="mt-1 font-semibold text-slate-900 dark:text-white">${escapeHtml(evt.venue)}</p>
+                <p class="text-xs text-brand-600 dark:text-brand-400 font-semibold">${escapeHtml(formatEventTeamRule(evt))}</p>
               </div>
               <div class="rounded-2xl p-3.5 bg-slate-50 dark:bg-slate-950/80 border border-slate-200/70 dark:border-slate-800">
                 <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Availability</p>
@@ -2458,13 +2821,19 @@
                   <span>✨ Smart Match &amp; Prep Tip</span>
                 </button>
 
-                <button
-                  id="modalViewRosterBtn"
-                  type="button"
-                  class="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold bg-emerald-500/12 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 transition cursor-pointer"
-                >
-                  <span>Registered List (${state.registrations.filter((r) => r.eventId === evt.id).length})</span>
-                </button>
+                ${
+                  myRegCount > 0
+                    ? `
+                  <button
+                    id="modalMyDetailsBtn"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 transition cursor-pointer"
+                  >
+                    <span>My Submitted Details (${myRegCount})</span>
+                  </button>
+                `
+                    : ''
+                }
 
                 <button
                   id="modalSaveBtn"
@@ -2505,10 +2874,13 @@
 
         document.getElementById('closeDetailModalBtn').addEventListener('click', closeEventDetailModal);
         document.getElementById('modalSmartMatchBtn').addEventListener('click', () => runEventSmartMatch(evt.id, true));
-        document.getElementById('modalViewRosterBtn').addEventListener('click', () => {
-          closeEventDetailModal();
-          openRegisteredRosterModal(evt.id);
-        });
+        const modalMyDetailsBtn = document.getElementById('modalMyDetailsBtn');
+        if (modalMyDetailsBtn) {
+          modalMyDetailsBtn.addEventListener('click', () => {
+            closeEventDetailModal();
+            openMyDetailsModal(evt.id);
+          });
+        }
         document.getElementById('modalSaveBtn').addEventListener('click', () => toggleSaveEvent(evt.id));
         document.getElementById('modalRsvpBtn').addEventListener('click', () => toggleRsvpEvent(evt.id));
         document.getElementById('modalShareBtn').addEventListener('click', () => {
@@ -2719,6 +3091,7 @@
           date: e.dateLabel,
           time: e.timeLabel,
           venue: e.venue,
+          teamRule: formatEventTeamRule(e),
           spotsLeft: Math.max(0, e.capacity - e.registeredCount),
           isRsvped: state.rsvpIds.has(e.id),
           isSaved: state.savedIds.has(e.id),
@@ -2755,14 +3128,13 @@
           suggestedCategory = 'Sports & Fests';
         } else if (lower.includes('rsvp') || lower.includes('saved') || lower.includes('bookmarked') || lower.includes('going')) {
           const rsvpedEvents = all.filter((e) => state.rsvpIds.has(e.id));
-          const savedEvents = all.filter((e) => state.savedIds.has(e.id));
           return {
             text: isHinglish
-              ? `Abhi aapke **${rsvpedEvents.length} RSVPs** aur **${savedEvents.length} Bookmarked events** hain.${
-                  rsvpedEvents.length ? ' Registered: ' + rsvpedEvents.map((x) => x.title).join(', ') + '.' : ' Kisi bhi event card par RSVP dabakar seat lock kar sakte ho!'
+              ? `Abhi aapke **${rsvpedEvents.length} RSVPs** aur **${state.savedIds.size} Bookmarked events** hain.${
+                  rsvpedEvents.length ? ' Registered: ' + rsvpedEvents.map((x) => x.title).join(', ') + '.' : ' Kisi bhi event card par Register dabakar seat lock kar sakte ho!'
                 }`
-              : `You currently have **${rsvpedEvents.length} confirmed RSVPs** and **${savedEvents.length} bookmarked events**.${
-                  rsvpedEvents.length ? ' Going to: ' + rsvpedEvents.map((x) => x.title).join(', ') + '.' : ' Tap RSVP on any event card to reserve your spot.'
+              : `You currently have **${rsvpedEvents.length} confirmed RSVPs** and **${state.savedIds.size} bookmarked events**.${
+                  rsvpedEvents.length ? ' Going to: ' + rsvpedEvents.map((x) => x.title).join(', ') + '.' : ' Tap Register on any event card to reserve your spot.'
                 }`,
             actions: matched.slice(0, 2).map((e) => ({
               type: 'open_event',
@@ -2776,7 +3148,7 @@
         const listText = top
           .map(
             (e) =>
-              `• **${e.title}** (${e.dateLabel}, ${e.venue}) — ${Math.max(0, e.capacity - e.registeredCount)} spots left`
+              `• **${e.title}** (${formatEventTeamRule(e)}) — ${Math.max(0, e.capacity - e.registeredCount)} spots left`
           )
           .join('\n');
 
@@ -2911,7 +3283,7 @@
         try {
           const context = buildCampusContextSummary();
           const systemInstruction =
-            'You are CampusConnect AI, a helpful college event concierge. Respond clearly and concisely in the same language style as the user (English or Hinglish/Hindi seamlessly). Use ONLY the provided JSON campus event context. Recommend relevant events with dates, venues, and spots left, and note any RSVP/bookmark status when relevant. Keep answers under 130 words.';
+            'You are CampusConnect AI, a helpful college event concierge. Respond clearly and concisely in the same language style as the user (English or Hinglish/Hindi seamlessly). Use ONLY the provided JSON campus event context. Recommend relevant events with dates, venues, team rules, and spots left, and note any RSVP/bookmark status when relevant. Keep answers under 130 words.';
 
           const payload = {
             contents: [
@@ -2973,7 +3345,7 @@
         const studentLabel = state.user ? `${state.user.name} (${state.user.dept})` : 'a campus student';
         const rsvpStatus = state.rsvpIds.has(evt.id) ? 'already RSVP’d' : 'not RSVP’d yet';
 
-        const localSummary = `**Smart Match for ${studentLabel}:** "${evt.title}" aligns with **${evt.category}** (${(evt.tags || []).slice(0, 2).join(', ') || 'Campus Life'}) and has **${spotsLeft} spots remaining** (${rsvpStatus}). **Quick Prep Tip:** Arrive 15 minutes early at ${evt.venue} and keep your student ID handy.`;
+        const localSummary = `**Smart Match for ${studentLabel}:** "${evt.title}" aligns with **${evt.category}** (${formatEventTeamRule(evt)}) and has **${spotsLeft} spots remaining** (${rsvpStatus}). **Quick Prep Tip:** Arrive 15 minutes early at ${evt.venue} and keep your student ID handy.`;
 
         let finalHtml = '';
         try {
@@ -2983,7 +3355,7 @@
                 role: 'user',
                 parts: [
                   {
-                    text: `Student profile: ${studentLabel}, ${state.rsvpIds.size} active RSVPs, ${rsvpStatus} for this event. Event: ${evt.title} (${evt.category}, hosted by ${evt.club}, ${evt.dateLabel}, ${evt.venue}, ${spotsLeft} spots left, tags: ${(evt.tags || []).join(', ')}). Write a crisp 2-sentence Smart Match fit explanation followed by a 1-sentence actionable Prep Tip.`,
+                    text: `Student profile: ${studentLabel}, ${state.rsvpIds.size} active RSVPs, ${rsvpStatus} for this event. Event: ${evt.title} (${evt.category}, ${formatEventTeamRule(evt)}, ${evt.dateLabel}, ${evt.venue}, ${spotsLeft} spots left). Write a crisp 2-sentence Smart Match fit explanation followed by a 1-sentence actionable Prep Tip.`,
                   },
                 ],
               },
@@ -3130,6 +3502,27 @@
       // EVENT LISTENERS WIRING
       // ---------------------------------------------------------------------
       function bindEvents() {
+        // My Submitted Details modal wiring
+        const myDetailsCard = document.getElementById('openMyDetailsCardBtn');
+        const closeMyDetailsBtn = document.getElementById('closeMyDetailsModalBtn');
+        const myDetailsModal = document.getElementById('myDetailsModal');
+
+        if (myDetailsCard) {
+          myDetailsCard.addEventListener('click', () => openMyDetailsModal());
+          myDetailsCard.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openMyDetailsModal();
+            }
+          });
+        }
+        if (closeMyDetailsBtn) closeMyDetailsBtn.addEventListener('click', closeMyDetailsModal);
+        if (myDetailsModal) {
+          myDetailsModal.addEventListener('click', (e) => {
+            if (e.target === myDetailsModal) closeMyDetailsModal();
+          });
+        }
+
         // Registered Roster card & modal wiring
         const rosterCard = document.getElementById('openRosterCardBtn');
         const closeRosterBtn = document.getElementById('closeRosterModalBtn');
@@ -3160,9 +3553,19 @@
         const cancelRegBtn = document.getElementById('cancelRegisterBtn');
         const regModal = document.getElementById('registerEventModal');
         const regForm = document.getElementById('registerEventForm');
+        const regSoloBtn = document.getElementById('regModeSoloBtn');
+        const regTeamBtn = document.getElementById('regModeTeamBtn');
+        const regCountSelect = document.getElementById('regMemberCountSelect');
 
         if (closeRegBtn) closeRegBtn.addEventListener('click', closeRegisterEventModal);
         if (cancelRegBtn) cancelRegBtn.addEventListener('click', closeRegisterEventModal);
+        if (regSoloBtn) regSoloBtn.addEventListener('click', () => setRegTeamMode(false));
+        if (regTeamBtn) regTeamBtn.addEventListener('click', () => setRegTeamMode(true));
+        if (regCountSelect) {
+          regCountSelect.addEventListener('change', (e) => {
+            renderAutoMemberInputs(parseInt(e.target.value, 10) || activeRegRules.minMembers);
+          });
+        }
         if (regModal) {
           regModal.addEventListener('click', (e) => {
             if (e.target === regModal) closeRegisterEventModal();
@@ -3182,37 +3585,86 @@
             const emailVal = document.getElementById('regEmail').value.trim();
             const deptVal = document.getElementById('regDeptYear').value.trim();
             const isHack = isHackathonEvent(evt);
+            const isTeam = activeRegTeamMode;
             const teamNameVal = document.getElementById('regTeamName').value.trim();
-            const teamSizeVal = document.getElementById('regTeamSize').value;
+            const selectedCount = isTeam
+              ? parseInt(document.getElementById('regMemberCountSelect').value, 10) || activeRegRules.minMembers
+              : 1;
+            const teamSizeVal = isTeam ? `${selectedCount} Members Team` : 'Solo (1 Member)';
             const techStackVal = document.getElementById('regTechStack').value.trim();
             const notesVal = document.getElementById('regNotes').value.trim();
 
+            const extraMembers = [];
+            let hasMissingMemberField = false;
+            document.querySelectorAll('#regAutoMembersContainer .auto-member-card').forEach((card, idx) => {
+              const mName = card.querySelector('.am-name')?.value.trim() || '';
+              const mRole = card.querySelector('.am-role')?.value.trim() || '';
+              const mContact = card.querySelector('.am-contact')?.value.trim() || '';
+              if (!mName || !mContact) {
+                hasMissingMemberField = true;
+              }
+              extraMembers.push({
+                memberNumber: idx + 2,
+                isLead: false,
+                name: mName || `Member #${idx + 2}`,
+                role: mRole,
+                contact: mContact,
+              });
+            });
+
             if (!nameVal || !rollVal || !emailVal || !deptVal) {
-              errEl.textContent = 'Please fill in your name, roll number, college email, and department/year.';
+              errEl.textContent = 'Please fill in Member #1 (Lead) name, roll number, college email, and department/year.';
               errEl.classList.remove('hidden');
               return;
             }
 
-            if (isHack && (!teamNameVal || !techStackVal)) {
-              errEl.textContent = 'For hackathon registration, please enter your Team Name and Primary Stack/Track.';
+            if (isTeam && !teamNameVal) {
+              errEl.textContent = 'Please enter a Team Name for team registration.';
+              errEl.classList.remove('hidden');
+              return;
+            }
+
+            if (isTeam && hasMissingMemberField) {
+              errEl.textContent = `You selected ${selectedCount} members—please enter Name and Roll No / Email for all ${selectedCount - 1} additional member(s).`;
+              errEl.classList.remove('hidden');
+              return;
+            }
+
+            if (isHack && isTeam && !techStackVal) {
+              errEl.textContent = 'For hackathon registration, please enter your Primary Stack / Track / Idea.';
               errEl.classList.remove('hidden');
               return;
             }
 
             if (errEl) errEl.classList.add('hidden');
 
+            const allMembers = [
+              {
+                memberNumber: 1,
+                isLead: true,
+                name: nameVal,
+                role: 'Team Lead',
+                contact: `${rollVal} • ${emailVal}`,
+              },
+              ...extraMembers,
+            ];
+
             const newRecord = {
               id: 'reg-' + Date.now(),
               eventId: evt.id,
               eventTitle: evt.title,
+              isCurrentUser: true,
               isHackathon: isHack,
+              isTeam,
+              memberCount: selectedCount,
               name: nameVal,
               rollNo: rollVal,
               email: emailVal,
               deptYear: deptVal,
-              teamName: isHack ? teamNameVal : '',
-              teamSize: isHack ? teamSizeVal : '',
-              techStack: isHack ? techStackVal : '',
+              teamName: isTeam ? teamNameVal : '',
+              teamSize: teamSizeVal,
+              techStack: techStackVal,
+              members: allMembers,
               notes: notesVal,
               registeredAt: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
             };
@@ -3233,7 +3685,7 @@
               openEventDetailModal(evt.id);
             }
 
-            showToast(`Registered ${nameVal} for ${evt.title}!`, 'success');
+            showToast(`Registered ${selectedCount} member(s) for ${evt.title}! Tap "My Details" to inspect.`, 'success');
           });
         }
 
@@ -3473,6 +3925,8 @@
             const dateLabel = document.getElementById('newEventDate').value.trim();
             const timeLabel = document.getElementById('newEventTime').value.trim();
             const capacity = Math.max(10, parseInt(document.getElementById('newEventCapacity').value, 10) || 100);
+            const rawMinMembers = Math.max(1, parseInt(document.getElementById('newEventMinMembers')?.value, 10) || 1);
+            const rawMaxMembers = Math.max(rawMinMembers, parseInt(document.getElementById('newEventMaxMembers')?.value, 10) || rawMinMembers);
             const venue = document.getElementById('newEventVenue').value.trim();
             const tagsRaw = document.getElementById('newEventTags').value.trim();
             const description = document.getElementById('newEventDesc').value.trim();
@@ -3497,6 +3951,9 @@
               isThisWeek: true,
               capacity,
               registeredCount: 1,
+              minMembers: rawMinMembers,
+              maxMembers: rawMaxMembers,
+              allowSolo: rawMinMembers === 1,
               gradient: 'from-brand-600 via-purple-600 to-accent-500',
               tags,
               description,
@@ -3517,11 +3974,12 @@
           });
         }
 
-        // Escape key closes open modals or intro
+        // Escape key closes open modals
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
             closeEventDetailModal();
             closeRegisterEventModal();
+            closeMyDetailsModal();
             closeRegisteredRosterModal();
             closeAuthModal();
             closeCreateEventModal();
@@ -3540,7 +3998,6 @@
         renderCategories();
         renderEvents();
 
-        // Auto-dismiss intro splash after smooth animation sequence
         introTimerId = setTimeout(() => {
           dismissIntro();
         }, 2350);
